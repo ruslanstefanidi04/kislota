@@ -34,66 +34,131 @@ export const en: Copy = {
   },
   hacks: {
     h1: "Hacks",
-    items: [
+    sections: [
       {
-        tag: "Pale",
-        title: "Coming down",
-        body: "Water, sugar, shower. Sit. Do not chase the peak.",
+        title: "If you feel like shit",
+        items: [
+          {
+            tag: "Pale",
+            title: "Coming down",
+            body: "Water, sugar, shower. Sit. Do not chase the peak.",
+          },
+          {
+            tag: "Paranoia",
+            title: "Brain is lying",
+            body: "Lights on. Change rooms. Text a friend one word: ok.",
+          },
+          {
+            tag: "Too high",
+            title: "Way too high",
+            body: "Lie down. Breathe on 4. Smell pepper or lemon. Do not add more.",
+          },
+          {
+            tag: "People",
+            title: "Too many faces",
+            body: "Bathroom / balcony / headphones. Say: back in a minute.",
+          },
+        ],
       },
       {
-        tag: "Paranoia",
-        title: "Brain is lying",
-        body: "Lights on. Change rooms. Text a friend one word: ok.",
+        title: "Chill",
+        items: [
+          {
+            tag: "Vibe",
+            title: "One track",
+            body: "Loop it. Volume down. Do not scroll.",
+          },
+          {
+            tag: "Laugh",
+            title: "Let it rip",
+            body: "Do not explain why it's funny. Keep water close.",
+          },
+          {
+            tag: "Body",
+            title: "Hot then ice",
+            body: "Layer on/off. Socks. Do not open every window at once.",
+          },
+          {
+            tag: "Eyes",
+            title: "Tomatoes",
+            body: "Drops. Dark glasses. Fewer mirrors.",
+          },
+        ],
       },
       {
-        tag: "Cotton",
-        title: "Desert mouth",
-        body: "Sip water. Gum. Stop chewing your lips.",
+        title: "Chill at home",
+        items: [
+          {
+            tag: "Sleep",
+            title: "Won't shut down",
+            body: "Dark. Boring podcast. Phone face down.",
+          },
+          {
+            tag: "Food",
+            title: "Munchies",
+            body: "Eat real food. Then stop. Chips will not fix pale.",
+          },
+          {
+            tag: "Cotton",
+            title: "Desert mouth",
+            body: "Sip water. Gum. Stop chewing your lips.",
+          },
+          {
+            tag: "Couch",
+            title: "Base camp",
+            body: "Blanket, dim light, one plotless show.",
+          },
+        ],
       },
       {
-        tag: "Eyes",
-        title: "Tomatoes",
-        body: "Drops. Dark glasses. Fewer mirrors.",
+        title: "Chill outside",
+        items: [
+          {
+            tag: "Route",
+            title: "Known loop",
+            body: "Walk where you've been. New neighborhoods later.",
+          },
+          {
+            tag: "Phone",
+            title: "Lost",
+            body: "Retrace steps. Call from another phone. Panic once, not twenty.",
+          },
+          {
+            tag: "Crowd",
+            title: "Too loud",
+            body: "Headphones. Sit for a minute. Do not argue with security.",
+          },
+          {
+            tag: "Weather",
+            title: "Layers",
+            body: "Jacket in the bag. Water. Do not stand in the sun for an hour.",
+          },
+        ],
       },
       {
-        tag: "Munchies",
-        title: "Hunger raid",
-        body: "Eat real food. Then stop. Chips will not fix pale.",
-      },
-      {
-        tag: "Too high",
-        title: "Way too high",
-        body: "Lie down. Breathe on 4. Smell pepper or lemon. Do not add more.",
-      },
-      {
-        tag: "Phone",
-        title: "Lost in a pocket",
-        body: "Retrace steps. Call from another phone. Panic once, not twenty.",
-      },
-      {
-        tag: "Sleep",
-        title: "Won't shut down",
-        body: "Dark. Boring podcast. Phone face down.",
-      },
-      {
-        tag: "Laugh",
-        title: "Can't stop",
-        body: "Let it ride. Keep water close. Do not explain why it's funny.",
-      },
-      {
-        tag: "Cold",
-        title: "Hot then ice",
-        body: "Layer on/off. Socks. Do not open every window at once.",
-      },
-      {
-        tag: "Music",
-        title: "Headphones kill",
-        body: "Volume down by half. One loop track, not a playlist from hell.",
-      },
-      {
-        tag: "People",
-        title: "Too many faces",
-        body: "Bathroom / balcony / headphones. Say: back in a minute.",
+        title: "With people",
+        items: [
+          {
+            tag: "Signal",
+            title: "Code word",
+            body: "Agree first: one code means exit / pause.",
+          },
+          {
+            tag: "Dose",
+            title: "Don't catch up",
+            body: "If you're already high, don't match a friend. Share water.",
+          },
+          {
+            tag: "Music",
+            title: "Headphones kill",
+            body: "Volume down. One track, not a playlist from hell.",
+          },
+          {
+            tag: "Exit",
+            title: "Quiet leave",
+            body: "Say you're stepping out. Don't vanish without a text.",
+          },
+        ],
       },
     ],
   },

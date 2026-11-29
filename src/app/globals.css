@@ -431,11 +431,32 @@ body:has(.acid-shell.is-video-only) .acid-bg iframe {
   word-break: break-all;
 }
 
+.acid-hack-sections {
+  display: grid;
+  gap: 2.25rem;
+  margin-top: 0.5rem;
+}
+
+.acid-hack-section {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.acid-hack-section-title {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.4rem, 4vw, 2.1rem);
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--volt);
+  text-shadow: 2px 2px 0 var(--acid);
+}
+
 .acid-hacks {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 1rem;
-  margin-top: 0.75rem;
 }
 
 .acid-hack {
@@ -470,16 +491,14 @@ body:has(.acid-shell.is-video-only) .acid-bg iframe {
   color: #000;
 }
 
-.acid-hack h2 {
+.acid-hack h3 {
   margin: 0;
   font-family: var(--font-display), sans-serif;
   font-size: 1.35rem;
-  line-height: 1.1;
+  line-height: 1.15;
   text-transform: uppercase;
   color: var(--volt);
-  text-shadow:
-    2px 0 0 var(--hot),
-    -2px 0 0 var(--acid);
+  text-shadow: 1px 1px 0 var(--acid);
 }
 
 .acid-hack p {

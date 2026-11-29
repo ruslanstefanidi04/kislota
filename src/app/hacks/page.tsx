@@ -51,6 +51,8 @@ export default async function HacksPage({
     ],
   };
 
+  let cardI = 0;
+
   return (
     <Shell locale={locale} copy={copy} path="/hacks">
       <script
@@ -58,19 +60,29 @@ export default async function HacksPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }}
       />
       <h1 className="sr-only">{copy.hacks.h1}</h1>
-      <section className="acid-hacks">
-        {copy.hacks.items.map((item, i) => (
-          <article
-            key={`${item.tag}-${item.title}`}
-            className="acid-hack"
-            style={{ ["--card-i" as string]: i }}
-          >
-            <span className="acid-hack-tag">{item.tag}</span>
-            <h2>{item.title}</h2>
-            <p>{item.body}</p>
-          </article>
+      <div className="acid-hack-sections">
+        {copy.hacks.sections.map((section) => (
+          <section key={section.title} className="acid-hack-section">
+            <h2 className="acid-hack-section-title">{section.title}</h2>
+            <div className="acid-hacks">
+              {section.items.map((item) => {
+                const i = Math.min(cardI++, 28);
+                return (
+                  <article
+                    key={`${section.title}-${item.tag}-${item.title}`}
+                    className="acid-hack"
+                    style={{ ["--card-i" as string]: i }}
+                  >
+                    <span className="acid-hack-tag">{item.tag}</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.body}</p>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
         ))}
-      </section>
+      </div>
     </Shell>
   );
 }
