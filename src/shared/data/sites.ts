@@ -32,6 +32,96 @@ export const weirdSites: WeirdSite[] = [
     url: "https://neal.fun/",
   },
   {
+    id: "neave-tv",
+    title: "Neave.tv",
+    url: "https://neave.tv/",
+  },
+  {
+    id: "trippy-ch",
+    title: "trippy.ch",
+    url: "https://trippy.ch/",
+  },
+  {
+    id: "a-way-to-go",
+    title: "A Way To Go",
+    url: "https://a-way-to-go.com/",
+  },
+  {
+    id: "zoomquilt",
+    title: "Zoomquilt",
+    url: "https://zoomquilt.org/",
+  },
+  {
+    id: "psilly",
+    title: "Psilly Polygons",
+    url: "https://psilly.com/experiments/polygons.html",
+  },
+  {
+    id: "hotdoom",
+    title: "Hot Doom",
+    url: "https://hotdoom.com/",
+  },
+  {
+    id: "floor796",
+    title: "Floor796",
+    url: "https://floor796.com/",
+  },
+  {
+    id: "superbad",
+    title: "Superbad",
+    url: "https://www.superbad.com/",
+  },
+  {
+    id: "youarelistening",
+    title: "You Are Listening To",
+    url: "https://youarelistening.to/",
+  },
+  {
+    id: "drive-listen",
+    title: "Drive & Listen",
+    url: "https://driveandlisten.herokuapp.com/",
+  },
+  {
+    id: "radio-garden",
+    title: "Radio Garden",
+    url: "https://radio.garden/",
+  },
+  {
+    id: "hatnote",
+    title: "Listen to Wikipedia",
+    url: "https://listen.hatnote.com/",
+  },
+  {
+    id: "incredibox",
+    title: "Incredibox",
+    url: "https://www.incredibox.com/",
+  },
+  {
+    id: "patatap",
+    title: "Patatap",
+    url: "https://www.patatap.com/",
+  },
+  {
+    id: "hopalong",
+    title: "Hopalong Orbits",
+    url: "https://iacopoapps.appspot.com/hopalongwebgl/",
+  },
+  {
+    id: "revolving",
+    title: "The Revolving Internet",
+    url: "http://www.therevolvinginternet.com/",
+  },
+  {
+    id: "falling",
+    title: "Falling Falling",
+    url: "https://fallingfalling.com/",
+  },
+  {
+    id: "same-energy",
+    title: "Same Energy",
+    url: "https://same.energy/",
+  },
+  {
     id: "pointer",
     title: "Pointer Pointer",
     url: "https://pointerpointer.com/",
@@ -52,14 +142,19 @@ export const weirdSites: WeirdSite[] = [
     url: "https://www.cameronsworld.net/",
   },
   {
-    id: "radio-garden",
-    title: "Radio Garden",
-    url: "https://radio.garden/",
+    id: "make-ok",
+    title: "Make Everything OK",
+    url: "https://make-everything-ok.com/",
   },
   {
-    id: "patatap",
-    title: "Patatap",
-    url: "https://www.patatap.com/",
+    id: "omfgdogs",
+    title: "OMFG DOGS",
+    url: "https://omfgdogs.com/",
+  },
+  {
+    id: "eelslap",
+    title: "Eel Slap",
+    url: "https://eelslap.com/",
   },
   {
     id: "staggering-beauty",
@@ -100,5 +195,25 @@ export const weirdSites: WeirdSite[] = [
     id: "rrrgggbbb",
     title: "rrrgggbbb",
     url: "https://www.rrrgggbbb.com/",
+  },
+  {
+    id: "spinning-rat",
+    title: "Spinning Rat",
+    url: "https://spinningrat.online/",
+  },
+  {
+    id: "noot",
+    title: "noot.space",
+    url: "https://noot.space/",
+  },
+  {
+    id: "longdog",
+    title: "Long Dog",
+    url: "https://longdogebook.com/",
+  },
+  {
+    id: "cat-bounce",
+    title: "Cat Bounce",
+    url: "https://cat-bounce.com/",
   },
 ];
