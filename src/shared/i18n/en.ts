@@ -22,11 +22,29 @@ export const en: Copy = {
   },
   clips: {
     h1: "Clips",
+    all: "All",
     empty: "Empty",
   },
   music: {
     h1: "Music",
+    all: "All",
     empty: "Empty",
+  },
+  cats: {
+    clips: {
+      psych: "Psych",
+      vibe: "Vibe",
+      techno: "Techno",
+      rock: "Rock",
+      rap: "Rap",
+      pop: "Pop",
+    },
+    music: {
+      mix: "Mixes",
+      electro: "Electro",
+      score: "Score",
+      weird: "Weird",
+    },
   },
   sites: {
     h1: "Sites",

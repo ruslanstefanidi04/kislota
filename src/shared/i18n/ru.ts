@@ -20,11 +20,29 @@ export const ru = {
   },
   clips: {
     h1: "Клипы",
+    all: "Все",
     empty: "Пусто",
   },
   music: {
     h1: "Музыка",
+    all: "Все",
     empty: "Пусто",
+  },
+  cats: {
+    clips: {
+      psych: "Психодел",
+      vibe: "Вайб",
+      techno: "Техно",
+      rock: "Рок",
+      rap: "Рэп",
+      pop: "Поп",
+    },
+    music: {
+      mix: "Миксы",
+      electro: "Электро",
+      score: "Саундтрек",
+      weird: "Странное",
+    },
   },
   sites: {
     h1: "Сайты",

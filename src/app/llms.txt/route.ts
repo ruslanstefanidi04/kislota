@@ -1,8 +1,15 @@
-import { CLIP_ORDER, clips, music } from "@/shared/data/catalog";
+import {
+  CLIP_ORDER,
+  MUSIC_ORDER,
+  allMusic,
+  clips,
+  music,
+} from "@/shared/data/catalog";
 import { getSiteUrl } from "@/shared/lib/site";
 
 export function GET() {
   const clipCount = CLIP_ORDER.reduce((n, key) => n + clips[key].length, 0);
+  const musicCount = allMusic().length;
   const body = [
     "# SVISTOK",
     "",
@@ -11,13 +18,16 @@ export function GET() {
     "",
     "## Sections",
     `- /clips (${clipCount})`,
-    `- /music (${music.length})`,
+    `- /music (${musicCount})`,
     "- /sites",
     "- /hacks",
     "- /about",
     "",
-    "## Categories",
+    "## Clip categories",
     ...CLIP_ORDER.map((key) => `- ${key}: ${clips[key].length}`),
+    "",
+    "## Music categories",
+    ...MUSIC_ORDER.map((key) => `- ${key}: ${music[key].length}`),
     "",
   ].join("\n");
 

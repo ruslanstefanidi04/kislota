@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
-import { CLIP_ORDER, clips } from "@/shared/data/catalog";
+import {
+  CLIP_ORDER,
+  clips,
+  type ClipCategory,
+} from "@/shared/data/catalog";
 import { getCopy, getLocale } from "@/shared/lib/locale";
 import { getSiteUrl, shouldIndexSite } from "@/shared/lib/site";
+import { CatBar } from "@/shared/ui/cat-bar";
 import { Shell } from "@/shared/ui/shell";
 import { TrackGrid } from "@/shared/ui/track-grid";
 
 export async function generateMetadata({
   searchParams,
 }: {
-  searchParams: Promise<{ lang?: string }>;
+  searchParams: Promise<{ lang?: string; cat?: string }>;
 }): Promise<Metadata> {
   const sp = await searchParams;
   const locale = getLocale(sp);
@@ -30,15 +35,22 @@ export async function generateMetadata({
   };
 }
 
+function isCat(value?: string): value is ClipCategory {
+  return !!value && (CLIP_ORDER as string[]).includes(value);
+}
+
 export default async function ClipsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ lang?: string }>;
+  searchParams: Promise<{ lang?: string; cat?: string }>;
 }) {
   const sp = await searchParams;
   const locale = getLocale(sp);
   const copy = getCopy(locale);
-  const list = CLIP_ORDER.flatMap((key) => clips[key]);
+  const active = isCat(sp.cat) ? sp.cat : null;
+  const list = active
+    ? clips[active]
+    : CLIP_ORDER.flatMap((key) => clips[key]);
 
   const crumbs = {
     "@context": "https://schema.org",
@@ -61,6 +73,17 @@ export default async function ClipsPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }}
       />
       <h1 className="sr-only">{copy.clips.h1}</h1>
+      <CatBar
+        basePath="/clips"
+        locale={locale}
+        allLabel={copy.clips.all}
+        active={active}
+        items={CLIP_ORDER.map((key) => ({
+          key,
+          label: copy.cats.clips[key],
+          count: clips[key].length,
+        }))}
+      />
       <section className="acid-section">
         {list.length ? (
           <TrackGrid tracks={list} />

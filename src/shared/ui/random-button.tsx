@@ -1,6 +1,11 @@
 "use client";
 
-import { CLIP_ORDER, clips, music, watchUrl } from "@/shared/data/catalog";
+import {
+  CLIP_ORDER,
+  allMusic,
+  clips,
+  watchUrl,
+} from "@/shared/data/catalog";
 import { weirdSites } from "@/shared/data/sites";
 
 function pick<T>(list: T[]): T {
@@ -10,13 +15,14 @@ function pick<T>(list: T[]): T {
 export function RandomButton({ label }: { label: string }) {
   function go() {
     const allClips = CLIP_ORDER.flatMap((key) => clips[key]);
+    const tracks = allMusic();
     const bucket = Math.floor(Math.random() * 3);
     if (bucket === 0 && allClips.length) {
       window.location.assign(watchUrl(pick(allClips).id));
       return;
     }
-    if (bucket === 1 && music.length) {
-      window.location.assign(watchUrl(pick(music).id));
+    if (bucket === 1 && tracks.length) {
+      window.location.assign(watchUrl(pick(tracks).id));
       return;
     }
     if (weirdSites.length) {

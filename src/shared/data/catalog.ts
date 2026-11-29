@@ -1757,143 +1757,159 @@ export const clips: Record<ClipCategory, Track[]> = {
   ]
 } as Record<ClipCategory, Track[]>;
 
-export const music: Track[] = [
-  {
-    "id": "u9o1OYX5UOQ",
-    "title": "ethereal breaks 003 ‧₊˚.༄【a jungle + dnb mix】",
-    "duration": 2756
-  },
-  {
-    "id": "P8U22dvli4w",
-    "title": "PLAYGROUND- trailer",
-    "duration": 73
-  },
-  {
-    "id": "Jg5wkZ-dJXA",
-    "title": "Kanye West - Runaway (Full-length Film)",
-    "duration": 2072
-  },
-  {
-    "id": "t-PH-koDJLA",
-    "title": "Basically, a Freelancer Is Not a Person No. 2 [Anthem of Proctology]",
-    "duration": 961
-  },
-  {
-    "id": "i06vEDnLlQE",
-    "title": "REQUIEM FOR ATTACK ON TITAN // Grissini Project Orchestra",
-    "duration": 1150
-  },
-  {
-    "id": "8SWhBsbxmpk",
-    "title": "The Last of Us | Opening Credits | Max",
-    "duration": 80
-  },
-  {
-    "id": "_LLCz1FCWrY",
-    "title": "Two time - meme",
-    "duration": 143
-  },
-  {
-    "id": "HpMFhjtlKMQ",
-    "title": "With Rage - Jujutsu Kaisen Season 2 Original Soundtrack",
-    "duration": 142
-  },
-  {
-    "id": "i8nxpe-9i68",
-    "title": "Delirious - Jujutsu Kaisen Season 2 Original Soundtrack",
-    "duration": 151
-  },
-  {
-    "id": "z8m7tvNRMKQ",
-    "title": "Hidden Inventory - Jujutsu Kaisen Season 2 Original Soundtrack",
-    "duration": 90
-  },
-  {
-    "id": "ICwo91B82xA",
-    "title": "LOST IN PARADISE (Jujutsu Kaisen Ending Theme Song)",
-    "duration": 329
-  },
-  {
-    "id": "LeMk0yiSoq4",
-    "title": "UKF Drum & Bass: Best of Drum & Bass 2023 Mix",
-    "duration": 4592
-  },
-  {
-    "id": "SoIxCAOthDc",
-    "title": "Pi'erre Bourne - Drunk And Nasty (Audio) ft. Sharc",
-    "duration": 301
-  },
-  {
-    "id": "ej7t5ZrfJrY",
-    "title": "Fox Stevenson - Human In The Evening (Official Audio)",
-    "duration": 321
-  },
-  {
-    "id": "W9JHMP5jNws",
-    "title": "Crystal Castles - Transgender (Lyrics in Description Box)",
-    "duration": 185
-  },
-  {
-    "id": "pLwFmryO-Yg",
-    "title": "Bleach OST 1 - Track 1 - On the Precipice of Defeat",
-    "duration": 178
-  },
-  {
-    "id": "Bf0A-V4_JQc",
-    "title": "Joezi - Amathole feat. LIzwi (Original Mix)",
-    "duration": 324
-  },
-  {
-    "id": "7YUg6L40ly0",
-    "title": "FULLER HOUSE",
-    "duration": 1828
-  },
-  {
-    "id": "tjc4tDZ22HE",
-    "title": "What happened to the other countries in Fallout?",
-    "duration": 1006
-  },
-  {
-    "id": "HbFeBziUHN8",
-    "title": "Anticon Presents Hip-Hop Music For The Advanced Listener (Promo Tape) rip",
-    "duration": 2186
-  },
-  {
-    "id": "A-lRdPKYeSU",
-    "title": "RADIOHEAD – the most complex pop music",
-    "duration": 2531
-  },
-  {
-    "id": "U41bONK2V-U",
-    "title": "Skrillex, Noisia, josh pan & Dylan Brady - Supersonic (My Existence) [Official Audio]",
-    "duration": 165
-  },
-  {
-    "id": "Pa67b28h0vY",
-    "title": "Travis Scott - ASTROTHUNDER (Audio)",
-    "duration": 145
-  },
-  {
-    "id": "MYSQe4uuSOA",
-    "title": "SHREK RAVE",
-    "duration": 2857
-  },
-  {
-    "id": "Xrg8F4EI-GA",
-    "title": "SAKO ISOYAN - VODA",
-    "duration": 3666
-  },
-  {
-    "id": "S8fFo4REHOE",
-    "title": "Floating Points - LesAlpx (Official Audio)",
-    "duration": 283
-  },
-  {
-    "id": "-HadG2t-HB4",
-    "title": "Backbiter (Original Mix)",
-    "duration": 312
-  }
-];
+export type MusicCategory = "mix" | "electro" | "score" | "weird";
+
+export const MUSIC_ORDER: MusicCategory[] = ["mix", "electro", "score", "weird"];
+
+export const music: Record<MusicCategory, Track[]> = {
+  mix: [
+    {
+      id: "u9o1OYX5UOQ",
+      title: "ethereal breaks 003 ‧₊˚.༄【a jungle + dnb mix】",
+      duration: 2756,
+    },
+    {
+      id: "LeMk0yiSoq4",
+      title: "UKF Drum & Bass: Best of Drum & Bass 2023 Mix",
+      duration: 4592,
+    },
+    {
+      id: "7YUg6L40ly0",
+      title: "FULLER HOUSE",
+      duration: 1828,
+    },
+    {
+      id: "MYSQe4uuSOA",
+      title: "SHREK RAVE",
+      duration: 2857,
+    },
+    {
+      id: "Xrg8F4EI-GA",
+      title: "SAKO ISOYAN - VODA",
+      duration: 3666,
+    },
+    {
+      id: "HbFeBziUHN8",
+      title: "Anticon Presents Hip-Hop Music For The Advanced Listener (Promo Tape) rip",
+      duration: 2186,
+    },
+    {
+      id: "A-lRdPKYeSU",
+      title: "RADIOHEAD – the most complex pop music",
+      duration: 2531,
+    },
+  ],
+  electro: [
+    {
+      id: "SoIxCAOthDc",
+      title: "Pi'erre Bourne - Drunk And Nasty (Audio) ft. Sharc",
+      duration: 301,
+    },
+    {
+      id: "ej7t5ZrfJrY",
+      title: "Fox Stevenson - Human In The Evening (Official Audio)",
+      duration: 321,
+    },
+    {
+      id: "W9JHMP5jNws",
+      title: "Crystal Castles - Transgender (Lyrics in Description Box)",
+      duration: 185,
+    },
+    {
+      id: "Bf0A-V4_JQc",
+      title: "Joezi - Amathole feat. LIzwi (Original Mix)",
+      duration: 324,
+    },
+    {
+      id: "U41bONK2V-U",
+      title: "Skrillex, Noisia, josh pan & Dylan Brady - Supersonic (My Existence) [Official Audio]",
+      duration: 165,
+    },
+    {
+      id: "Pa67b28h0vY",
+      title: "Travis Scott - ASTROTHUNDER (Audio)",
+      duration: 145,
+    },
+    {
+      id: "S8fFo4REHOE",
+      title: "Floating Points - LesAlpx (Official Audio)",
+      duration: 283,
+    },
+    {
+      id: "-HadG2t-HB4",
+      title: "Backbiter (Original Mix)",
+      duration: 312,
+    },
+  ],
+  score: [
+    {
+      id: "i06vEDnLlQE",
+      title: "REQUIEM FOR ATTACK ON TITAN // Grissini Project Orchestra",
+      duration: 1150,
+    },
+    {
+      id: "8SWhBsbxmpk",
+      title: "The Last of Us | Opening Credits | Max",
+      duration: 80,
+    },
+    {
+      id: "HpMFhjtlKMQ",
+      title: "With Rage - Jujutsu Kaisen Season 2 Original Soundtrack",
+      duration: 142,
+    },
+    {
+      id: "i8nxpe-9i68",
+      title: "Delirious - Jujutsu Kaisen Season 2 Original Soundtrack",
+      duration: 151,
+    },
+    {
+      id: "z8m7tvNRMKQ",
+      title: "Hidden Inventory - Jujutsu Kaisen Season 2 Original Soundtrack",
+      duration: 90,
+    },
+    {
+      id: "ICwo91B82xA",
+      title: "LOST IN PARADISE (Jujutsu Kaisen Ending Theme Song)",
+      duration: 329,
+    },
+    {
+      id: "pLwFmryO-Yg",
+      title: "Bleach OST 1 - Track 1 - On the Precipice of Defeat",
+      duration: 178,
+    },
+  ],
+  weird: [
+    {
+      id: "P8U22dvli4w",
+      title: "PLAYGROUND- trailer",
+      duration: 73,
+    },
+    {
+      id: "Jg5wkZ-dJXA",
+      title: "Kanye West - Runaway (Full-length Film)",
+      duration: 2072,
+    },
+    {
+      id: "t-PH-koDJLA",
+      title: "Basically, a Freelancer Is Not a Person No. 2 [Anthem of Proctology]",
+      duration: 961,
+    },
+    {
+      id: "_LLCz1FCWrY",
+      title: "Two time - meme",
+      duration: 143,
+    },
+    {
+      id: "tjc4tDZ22HE",
+      title: "What happened to the other countries in Fallout?",
+      duration: 1006,
+    },
+  ],
+};
+
+export function allMusic(): Track[] {
+  return MUSIC_ORDER.flatMap((key) => music[key]);
+}
 
 export const PLAYLIST_ID = "PLJfSfj-S0M4_8xAjMbB33IxkNKBt-xrhu";
 
