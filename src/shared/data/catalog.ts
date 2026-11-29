@@ -1911,9 +1911,9 @@ export const music: Track[] = [
 export const PLAYLIST_ID = "PLJfSfj-S0M4_8xAjMbB33IxkNKBt-xrhu";
 
 export function thumb(id: string) {
-  return https://i.ytimg.com/vi/\/hqdefault.jpg;
+  return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 }
 
 export function watchUrl(id: string) {
-  return https://www.youtube.com/watch?v=\;
+  return `https://www.youtube.com/watch?v=${id}`;
 }
