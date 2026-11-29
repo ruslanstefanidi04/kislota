@@ -7,11 +7,6 @@ export type WeirdSite = {
 /** Conceptual rabbit holes / web toys, not porn farms. */
 export const weirdSites: WeirdSite[] = [
   {
-    id: "awge-dvd",
-    title: "AWGE DVD",
-    url: "https://awge.com/pages/awgeDVD.html",
-  },
-  {
     id: "awge",
     title: "AWGE",
     url: "https://awge.com/",
