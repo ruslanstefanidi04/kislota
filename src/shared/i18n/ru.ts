@@ -1,5 +1,3 @@
-import type { ClipCategory } from "@/shared/data/catalog";
-
 export const ru = {
   brand: "КИСЛОТА",
   tagline: "Психодел. Вайб. Перегруз.",
@@ -18,7 +16,6 @@ export const ru = {
   },
   clips: {
     h1: "Клипы",
-    all: "Все",
     empty: "Пусто",
   },
   music: {
@@ -29,14 +26,6 @@ export const ru = {
     h1: "Что это",
     body: "Кучка джанков годами собирала этот контент, чтобы поделиться.",
   },
-  cats: {
-    psych: "Психодел",
-    vibe: "Вайб",
-    techno: "Техно",
-    rock: "Рок",
-    rap: "Рэп",
-    pop: "Поп",
-  } satisfies Record<ClipCategory, string>,
 };
 
 export type Copy = typeof ru;

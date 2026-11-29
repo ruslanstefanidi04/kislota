@@ -18,7 +18,6 @@ export const en: Copy = {
   },
   clips: {
     h1: "Clips",
-    all: "All",
     empty: "Empty",
   },
   music: {
@@ -28,13 +27,5 @@ export const en: Copy = {
   about: {
     h1: "About",
     body: "A bunch of junkies collected this for years to share.",
-  },
-  cats: {
-    psych: "Psych",
-    vibe: "Vibe",
-    techno: "Techno",
-    rock: "Rock",
-    rap: "Rap",
-    pop: "Pop",
   },
 };

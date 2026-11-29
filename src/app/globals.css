@@ -278,40 +278,6 @@ a {
   margin-top: 2rem;
 }
 
-.acid-section h2 {
-  margin: 0;
-  font-family: var(--font-display), sans-serif;
-  font-size: clamp(1.8rem, 5vw, 3rem);
-  color: var(--volt);
-  text-shadow:
-    3px 0 0 var(--hot),
-    -3px 0 0 var(--acid);
-}
-
-.acid-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.acid-chip {
-  padding: 0.45rem 0.8rem;
-  border: 3px solid var(--hot);
-  font-family: var(--font-display), sans-serif;
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--hot);
-  background: #000;
-}
-
-.acid-chip[aria-current="true"],
-.acid-chip:hover {
-  background: var(--acid);
-  color: #000;
-  border-color: var(--volt);
-}
-
 .acid-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
