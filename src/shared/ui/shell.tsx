@@ -30,7 +30,7 @@ export function Shell({
 
   return (
     <div className={`acid-shell${videoOnly ? " is-video-only" : ""}`}>
-      {!videoOnly ? <AcidIntro brand={copy.brand} /> : null}
+      <AcidIntro brand={copy.brand} />
 
       <header className="acid-nav">
         <Link href={withLang("/", locale)} className="acid-brand">
