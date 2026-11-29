@@ -19,23 +19,23 @@ const body = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "КИСЛОТА",
-    template: "%s · КИСЛОТА",
+    default: "СВИСТОК",
+    template: "%s · СВИСТОК",
   },
-  description: "КИСЛОТА - клипы и музыка.",
+  description: "СВИСТОК - клипы и музыка.",
   robots: shouldIndexSite()
     ? { index: true, follow: true }
     : { index: false, follow: false },
   openGraph: {
     type: "website",
-    siteName: "КИСЛОТА",
-    title: "КИСЛОТА",
-    description: "КИСЛОТА - клипы и музыка.",
+    siteName: "СВИСТОК",
+    title: "СВИСТОК",
+    description: "СВИСТОК - клипы и музыка.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "КИСЛОТА",
-    description: "КИСЛОТА - клипы и музыка.",
+    title: "СВИСТОК",
+    description: "СВИСТОК - клипы и музыка.",
   },
 };
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const KEY = "kislota-intro";
+const KEY = "svistok-intro";
 
 export function AcidIntro({ brand }: { brand: string }) {
   const [phase, setPhase] = useState<"wait" | "in" | "out" | "off">("wait");

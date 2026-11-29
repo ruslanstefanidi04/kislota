@@ -4,9 +4,9 @@ import { getSiteUrl } from "@/shared/lib/site";
 export function GET() {
   const clipCount = CLIP_ORDER.reduce((n, key) => n + clips[key].length, 0);
   const body = [
-    "# КИСЛОТА",
+    "# СВИСТОК",
     "",
-    "КИСЛОТА - клипы и музыка.",
+    "СВИСТОК - клипы и музыка.",
     `Сайт: ${getSiteUrl()}`,
     "",
     "## Разделы",

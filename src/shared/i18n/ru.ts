@@ -1,7 +1,7 @@
 export const ru = {
-  brand: "КИСЛОТА",
+  brand: "СВИСТОК",
   tagline: "Психодел. Вайб. Перегруз.",
-  lead: "КИСЛОТА - клипы и музыка.",
+  lead: "СВИСТОК - клипы и музыка.",
   nav: {
     home: "Портал",
     clips: "Клипы",
@@ -10,7 +10,7 @@ export const ru = {
     about: "Что это",
   },
   home: {
-    h1: "КИСЛОТА",
+    h1: "СВИСТОК",
     ctaClips: "Клипы",
     ctaMusic: "Музыка",
     ctaHacks: "Хаки",

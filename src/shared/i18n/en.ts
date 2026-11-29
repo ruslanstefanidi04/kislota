@@ -1,9 +1,9 @@
 import type { Copy } from "./ru";
 
 export const en: Copy = {
-  brand: "KISLOTA",
+  brand: "SVISTOK",
   tagline: "Psych. Vibe. Overload.",
-  lead: "KISLOTA - clips and music.",
+  lead: "SVISTOK - clips and music.",
   nav: {
     home: "Portal",
     clips: "Clips",
@@ -12,7 +12,7 @@ export const en: Copy = {
     about: "About",
   },
   home: {
-    h1: "KISLOTA",
+    h1: "SVISTOK",
     ctaClips: "Clips",
     ctaMusic: "Music",
     ctaHacks: "Hacks",
