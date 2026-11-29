@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-const BG_VIDEO = "UBS4Gi1y_nc";
+const BG_VIDEO = "bcCQw4iv7uM";
 
 export function BgVideo() {
   const ref = useRef<HTMLIFrameElement>(null);
@@ -11,13 +11,20 @@ export function BgVideo() {
     const frame = ref.current;
     if (!frame) return;
 
+    const origin = encodeURIComponent(window.location.origin);
+    frame.src =
+      `https://www.youtube.com/embed/${BG_VIDEO}` +
+      `?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3` +
+      `&loop=1&playlist=${BG_VIDEO}&modestbranding=1&playsinline=1&rel=0` +
+      `&cc_load_policy=0&enablejsapi=1&origin=${origin}`;
+
     function poke() {
       try {
-        frame?.contentWindow?.postMessage(
+        frame.contentWindow?.postMessage(
           JSON.stringify({ event: "command", func: "playVideo", args: [] }),
           "*",
         );
-        frame?.contentWindow?.postMessage(
+        frame.contentWindow?.postMessage(
           JSON.stringify({ event: "command", func: "mute", args: [] }),
           "*",
         );
@@ -26,29 +33,25 @@ export function BgVideo() {
       }
     }
 
-    poke();
+    const onLoad = () => poke();
+    frame.addEventListener("load", onLoad);
     const id = window.setInterval(poke, 4000);
     const onVis = () => {
       if (document.visibilityState === "visible") poke();
     };
     document.addEventListener("visibilitychange", onVis);
+
     return () => {
+      frame.removeEventListener("load", onLoad);
       window.clearInterval(id);
       document.removeEventListener("visibilitychange", onVis);
     };
   }, []);
 
-  const src =
-    `https://www.youtube-nocookie.com/embed/${BG_VIDEO}` +
-    `?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3` +
-    `&loop=1&playlist=${BG_VIDEO}&modestbranding=1&playsinline=1&rel=0` +
-    `&cc_load_policy=0&enablejsapi=1`;
-
   return (
     <div className="acid-bg" aria-hidden>
       <iframe
         ref={ref}
-        src={src}
         title=""
         allow="autoplay; encrypted-media; picture-in-picture"
         tabIndex={-1}
