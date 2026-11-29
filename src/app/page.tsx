@@ -78,6 +78,9 @@ export default async function HomePage({
           <Link className="acid-btn ghost" href={withLang("/music", locale)}>
             {copy.home.ctaMusic}
           </Link>
+          <Link className="acid-btn ghost" href={withLang("/sites", locale)}>
+            {copy.home.ctaSites}
+          </Link>
           <Link className="acid-btn ghost" href={withLang("/hacks", locale)}>
             {copy.home.ctaHacks}
           </Link>

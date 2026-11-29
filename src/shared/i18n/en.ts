@@ -8,6 +8,7 @@ export const en: Copy = {
     home: "Portal",
     clips: "Clips",
     music: "Music",
+    sites: "Sites",
     hacks: "Hacks",
     about: "About",
   },
@@ -15,6 +16,7 @@ export const en: Copy = {
     h1: "SVISTOK",
     ctaClips: "Clips",
     ctaMusic: "Music",
+    ctaSites: "Sites",
     ctaHacks: "Hacks",
     ctaRandom: "Random",
   },
@@ -24,6 +26,10 @@ export const en: Copy = {
   },
   music: {
     h1: "Music",
+    empty: "Empty",
+  },
+  sites: {
+    h1: "Sites",
     empty: "Empty",
   },
   hacks: {

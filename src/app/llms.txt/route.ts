@@ -12,6 +12,7 @@ export function GET() {
     "## Разделы",
     `- /clips (${clipCount})`,
     `- /music (${music.length})`,
+    "- /sites",
     "- /hacks",
     "- /about",
     "",

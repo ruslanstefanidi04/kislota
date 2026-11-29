@@ -366,6 +366,45 @@ a {
   margin-top: 0.75rem;
 }
 
+.acid-sites {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.75rem;
+}
+
+.acid-site {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.95rem 1rem;
+  border: 3px solid var(--acid);
+  background: rgba(0, 0, 0, 0.78);
+  box-shadow: 5px 5px 0 var(--hot);
+  animation: card-pop 0.42s steps(4) both;
+  animation-delay: calc(0.08s + var(--card-i, 0) * 0.035s);
+  transition: transform 0.1s steps(2), box-shadow 0.1s steps(2);
+}
+
+.acid-site:hover {
+  transform: translate(-3px, -3px) rotate(-1deg);
+  border-color: var(--volt);
+  box-shadow: 9px 9px 0 var(--volt);
+}
+
+.acid-site strong {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--volt);
+}
+
+.acid-site span {
+  font-size: 0.8rem;
+  color: var(--hot);
+  word-break: break-all;
+}
+
 .acid-hacks {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
