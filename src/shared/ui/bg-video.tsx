@@ -4,62 +4,97 @@ import { useEffect, useRef } from "react";
 
 const BG_VIDEO = "bcCQw4iv7uM";
 
+declare global {
+  interface Window {
+    YT?: {
+      Player: new (
+        el: HTMLElement | string,
+        opts: Record<string, unknown>,
+      ) => { destroy: () => void; mute: () => void; playVideo: () => void };
+    };
+    onYouTubeIframeAPIReady?: () => void;
+  }
+}
+
 export function BgVideo() {
-  const ref = useRef<HTMLIFrameElement>(null);
+  const hostRef = useRef<HTMLDivElement>(null);
+  const playerRef = useRef<{ destroy: () => void } | null>(null);
 
   useEffect(() => {
-    function poke() {
-      const el = ref.current;
-      if (!el) return;
+    let cancelled = false;
+
+    function mountPlayer() {
+      if (cancelled || !hostRef.current || !window.YT?.Player) return;
+      playerRef.current?.destroy();
+      playerRef.current = new window.YT.Player(hostRef.current, {
+        videoId: BG_VIDEO,
+        width: "100%",
+        height: "100%",
+        playerVars: {
+          autoplay: 1,
+          mute: 1,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          iv_load_policy: 3,
+          loop: 1,
+          playlist: BG_VIDEO,
+          modestbranding: 1,
+          playsinline: 1,
+          rel: 0,
+          cc_load_policy: 0,
+          origin: window.location.origin,
+        },
+        events: {
+          onReady: (event: { target: { mute: () => void; playVideo: () => void } }) => {
+            event.target.mute();
+            event.target.playVideo();
+          },
+          onStateChange: (event: {
+            data: number;
+            target: { playVideo: () => void };
+          }) => {
+            if (event.data === 0) event.target.playVideo();
+          },
+        } as Record<string, unknown>,
+      });
+    }
+
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      prev?.();
+      mountPlayer();
+    };
+
+    if (window.YT?.Player) {
+      mountPlayer();
+    } else if (!document.getElementById("yt-iframe-api")) {
+      const tag = document.createElement("script");
+      tag.id = "yt-iframe-api";
+      tag.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(tag);
+    }
+
+    return () => {
+      cancelled = true;
+      window.onYouTubeIframeAPIReady = prev;
       try {
-        el.contentWindow?.postMessage(
-          JSON.stringify({ event: "command", func: "playVideo", args: [] }),
-          "*",
-        );
-        el.contentWindow?.postMessage(
-          JSON.stringify({ event: "command", func: "mute", args: [] }),
-          "*",
-        );
+        playerRef.current?.destroy();
       } catch {
         // ignore
       }
-    }
-
-    const frame = ref.current;
-    if (!frame) return;
-
-    const onLoad = () => poke();
-    frame.addEventListener("load", onLoad);
-    poke();
-    const id = window.setInterval(poke, 3000);
-    const onVis = () => {
-      if (document.visibilityState === "visible") poke();
-    };
-    document.addEventListener("visibilitychange", onVis);
-
-    return () => {
-      frame.removeEventListener("load", onLoad);
-      window.clearInterval(id);
-      document.removeEventListener("visibilitychange", onVis);
+      playerRef.current = null;
     };
   }, []);
 
-  const src =
-    `https://www.youtube.com/embed/${BG_VIDEO}` +
-    `?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3` +
-    `&loop=1&playlist=${BG_VIDEO}&modestbranding=1&playsinline=1&rel=0` +
-    `&cc_load_policy=0&enablejsapi=1`;
-
   return (
     <div className="acid-bg" aria-hidden>
-      <iframe
-        ref={ref}
-        src={src}
-        title=""
-        allow="autoplay; encrypted-media; picture-in-picture"
-        referrerPolicy="strict-origin-when-cross-origin"
-        tabIndex={-1}
+      <img
+        className="acid-bg-poster"
+        src={`https://i.ytimg.com/vi/${BG_VIDEO}/hqdefault.jpg`}
+        alt=""
       />
+      <div className="acid-bg-player" ref={hostRef} />
       <div className="acid-bg-chrome" />
     </div>
   );
