@@ -4,7 +4,6 @@ import type { Copy } from "@/shared/i18n/ru";
 import type { Locale } from "@/shared/lib/locale";
 import { withLang } from "@/shared/lib/locale";
 import { AcidIntro } from "@/shared/ui/acid-intro";
-import { BgVideo } from "@/shared/ui/bg-video";
 
 export function Shell({
   locale,
@@ -26,9 +25,6 @@ export function Shell({
   return (
     <div className="acid-shell">
       <AcidIntro brand={copy.brand} />
-      <BgVideo />
-      <div className="acid-veil" aria-hidden />
-      <div className="acid-noise" aria-hidden />
 
       <header className="acid-nav">
         <Link href={withLang("/", locale)} className="acid-brand">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope, Unbounded } from "next/font/google";
 import { getSiteUrl, shouldIndexSite } from "@/shared/lib/site";
+import { BgVideo } from "@/shared/ui/bg-video";
 import "./globals.css";
 
 const display = Unbounded({
@@ -41,7 +42,12 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ru" className={`${display.variable} ${body.variable}`}>
-      <body>{children}</body>
+      <body>
+        <BgVideo />
+        <div className="acid-veil" aria-hidden />
+        <div className="acid-noise" aria-hidden />
+        {children}
+      </body>
     </html>
   );
 }
