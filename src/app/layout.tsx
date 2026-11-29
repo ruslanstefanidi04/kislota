@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import { Manrope, Unbounded } from "next/font/google";
+import { IBM_Plex_Mono, Rubik_Glitch } from "next/font/google";
 import { getSiteUrl, shouldIndexSite } from "@/shared/lib/site";
 import { BgVideo } from "@/shared/ui/bg-video";
 import "./globals.css";
 
-const display = Unbounded({
+const display = Rubik_Glitch({
+  weight: "400",
   subsets: ["latin", "cyrillic"],
   variable: "--font-display",
 });
 
-const body = Manrope({
+const body = IBM_Plex_Mono({
+  weight: ["400", "600", "700"],
   subsets: ["latin", "cyrillic"],
   variable: "--font-body",
 });

@@ -1,11 +1,11 @@
 :root {
-  --acid: #c8ff00;
-  --mag: #ff00d4;
-  --cyan: #00fff2;
-  --purp: #7a00ff;
-  --ink: #05010a;
-  --foam: #f7ffe8;
-  --glow: 0 0 24px color-mix(in oklab, var(--acid) 70%, transparent);
+  --acid: #d4ff00;
+  --volt: #ffff33;
+  --hot: #ff0055;
+  --toxic: #39ff14;
+  --ink: #000000;
+  --foam: #f3ffc2;
+  --glow: 0 0 28px color-mix(in oklab, var(--acid) 80%, transparent);
 }
 
 * {
@@ -18,7 +18,7 @@ body {
   min-height: 100%;
   background: var(--ink);
   color: var(--foam);
-  font-family: var(--font-body), system-ui, sans-serif;
+  font-family: var(--font-body), ui-monospace, monospace;
   overflow-x: hidden;
 }
 
@@ -54,19 +54,18 @@ a {
   height: 140vmax;
   transform: translate(-50%, -54%) scale(1.28);
   border: 0;
-  filter: saturate(1.8) contrast(1.2) hue-rotate(20deg);
-  opacity: 0.42;
+  filter: saturate(2.6) contrast(1.45) hue-rotate(-35deg) brightness(0.85);
+  opacity: 0.5;
   pointer-events: none;
 }
 
-/* kill yt chrome / big pause that still flashes */
 .acid-bg-chrome {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle at 50% 50%, rgba(5, 1, 10, 0.28), transparent 42%),
-    linear-gradient(180deg, rgba(5, 1, 10, 0.2), transparent 28%, transparent 72%, rgba(5, 1, 10, 0.55));
+    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.35), transparent 44%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 30%, transparent 70%, rgba(0, 0, 0, 0.7));
 }
 
 .acid-veil {
@@ -75,11 +74,12 @@ a {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(circle at 20% 20%, color-mix(in oklab, var(--mag) 35%, transparent), transparent 40%),
-    radial-gradient(circle at 80% 10%, color-mix(in oklab, var(--cyan) 30%, transparent), transparent 35%),
-    radial-gradient(circle at 50% 90%, color-mix(in oklab, var(--purp) 40%, transparent), transparent 45%),
-    linear-gradient(180deg, rgba(5, 1, 10, 0.45), rgba(5, 1, 10, 0.88));
-  animation: veil-shift 12s ease-in-out infinite alternate;
+    radial-gradient(circle at 15% 20%, color-mix(in oklab, var(--acid) 45%, transparent), transparent 38%),
+    radial-gradient(circle at 85% 15%, color-mix(in oklab, var(--hot) 40%, transparent), transparent 34%),
+    radial-gradient(circle at 50% 95%, color-mix(in oklab, var(--volt) 28%, transparent), transparent 42%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.9));
+  mix-blend-mode: hard-light;
+  animation: veil-shift 7s steps(6) infinite alternate;
 }
 
 .acid-noise {
@@ -87,20 +87,21 @@ a {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.12;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: noise-flicker 0.35s steps(2) infinite;
+  opacity: 0.22;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: noise-flicker 0.2s steps(2) infinite;
+  mix-blend-mode: overlay;
 }
 
 @keyframes veil-shift {
-  from { filter: hue-rotate(0deg) saturate(1.2); }
-  to { filter: hue-rotate(60deg) saturate(1.8); }
+  from { filter: hue-rotate(-20deg) saturate(1.6) contrast(1.1); }
+  to { filter: hue-rotate(40deg) saturate(2.4) contrast(1.35); }
 }
 
 @keyframes noise-flicker {
   0% { transform: translate(0, 0); }
-  50% { transform: translate(-1%, 1%); }
-  100% { transform: translate(1%, -1%); }
+  50% { transform: translate(-2%, 1%); }
+  100% { transform: translate(1%, -2%); }
 }
 
 .acid-nav {
@@ -112,62 +113,58 @@ a {
   gap: 0.75rem 1rem;
   align-items: center;
   justify-content: space-between;
-  padding: 1rem 1.25rem;
-  backdrop-filter: blur(10px);
-  background: color-mix(in oklab, var(--ink) 55%, transparent);
-  border-bottom: 2px solid color-mix(in oklab, var(--acid) 60%, white);
-  box-shadow: var(--glow);
+  padding: 0.85rem 1.1rem;
+  background: rgba(0, 0, 0, 0.82);
+  border-bottom: 3px solid var(--acid);
+  box-shadow: var(--glow), 0 8px 0 var(--hot);
 }
 
 .acid-brand {
   font-family: var(--font-display), Impact, sans-serif;
-  font-size: clamp(1.4rem, 4vw, 2.2rem);
-  letter-spacing: 0.08em;
+  font-size: clamp(1.6rem, 4.5vw, 2.5rem);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  background: linear-gradient(90deg, var(--acid), var(--cyan), var(--mag), var(--acid));
-  background-size: 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: brand-slide 4s linear infinite, glitch 2.8s steps(2) infinite;
-  filter: drop-shadow(0 0 10px color-mix(in oklab, var(--mag) 60%, transparent));
-}
-
-@keyframes brand-slide {
-  to { background-position: 300% 0; }
+  color: var(--acid);
+  text-shadow:
+    3px 0 0 var(--hot),
+    -3px 0 0 var(--volt),
+    0 0 18px color-mix(in oklab, var(--acid) 70%, transparent);
+  animation: glitch 1.8s steps(2) infinite;
 }
 
 @keyframes glitch {
-  0%, 90%, 100% { transform: none; }
-  92% { transform: translate(2px, -1px) skewX(-2deg); }
-  94% { transform: translate(-2px, 1px) skewX(2deg); }
-  96% { transform: translate(1px, 2px); }
+  0%, 88%, 100% { transform: none; filter: none; }
+  90% { transform: translate(3px, -2px) skewX(-4deg); filter: hue-rotate(40deg); }
+  93% { transform: translate(-4px, 2px) skewX(3deg); }
+  96% { transform: translate(2px, 1px); }
 }
 
 .acid-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .acid-links a {
   font-family: var(--font-display), sans-serif;
   font-size: 0.95rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  padding: 0.55rem 0.85rem;
-  border: 2px solid var(--cyan);
-  color: var(--cyan);
-  box-shadow: 4px 4px 0 var(--mag);
-  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+  padding: 0.5rem 0.8rem;
+  border: 3px solid var(--acid);
+  color: var(--acid);
+  background: #000;
+  box-shadow: 5px 5px 0 var(--hot);
+  transition: transform 0.1s steps(2), background 0.1s steps(2), color 0.1s steps(2);
 }
 
 .acid-links a:hover,
 .acid-links a[aria-current="page"] {
   background: var(--acid);
-  color: var(--ink);
-  border-color: var(--acid);
-  transform: translate(-2px, -2px) rotate(-1deg);
+  color: #000;
+  border-color: var(--volt);
+  transform: translate(-3px, -3px) rotate(-2deg);
+  box-shadow: 8px 8px 0 var(--hot);
 }
 
 .acid-main {
@@ -185,30 +182,32 @@ a {
 .acid-hero h1 {
   margin: 0;
   font-family: var(--font-display), Impact, sans-serif;
-  font-size: clamp(3rem, 14vw, 8rem);
-  line-height: 0.85;
-  letter-spacing: -0.04em;
+  font-size: clamp(3.2rem, 15vw, 8.5rem);
+  line-height: 0.82;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--acid);
   text-shadow:
-    0 0 20px color-mix(in oklab, var(--acid) 70%, transparent),
-    6px 0 0 var(--mag),
-    -6px 0 0 var(--cyan);
-  animation: pulse-title 2.4s ease-in-out infinite;
+    0 0 24px color-mix(in oklab, var(--acid) 80%, transparent),
+    8px 0 0 var(--hot),
+    -8px 0 0 var(--volt);
+  animation: pulse-title 1.6s steps(3) infinite;
 }
 
 @keyframes pulse-title {
-  0%, 100% { transform: scale(1) rotate(-1deg); }
-  50% { transform: scale(1.03) rotate(1deg); }
+  0%, 100% { transform: scale(1) rotate(-2deg) skewX(-1deg); }
+  50% { transform: scale(1.04) rotate(2deg) skewX(1deg); }
 }
 
 .acid-hero p,
 .acid-lead {
   margin: 0;
-  max-width: 42rem;
-  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
-  line-height: 1.45;
-  color: color-mix(in oklab, var(--foam) 88%, var(--cyan));
+  max-width: 40rem;
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--volt);
+  text-shadow: 0 0 12px color-mix(in oklab, var(--hot) 40%, transparent);
 }
 
 .acid-cta-row {
@@ -225,44 +224,48 @@ a {
   min-height: 3rem;
   padding: 0.7rem 1.2rem;
   font-family: var(--font-display), sans-serif;
-  font-size: 1rem;
-  letter-spacing: 0.08em;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  border: 3px solid var(--foam);
-  background: var(--mag);
-  color: var(--ink);
-  box-shadow: 6px 6px 0 var(--cyan);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  border: 3px solid #000;
+  background: var(--hot);
+  color: #000;
+  box-shadow: 7px 7px 0 var(--acid);
+  cursor: pointer;
+  transition: transform 0.1s steps(2), box-shadow 0.1s steps(2);
 }
 
 .acid-btn:hover {
-  transform: translate(-3px, -3px) rotate(1deg);
-  box-shadow: 10px 10px 0 var(--acid);
+  transform: translate(-4px, -4px) rotate(2deg);
+  box-shadow: 12px 12px 0 var(--volt);
 }
 
 .acid-btn.ghost {
-  background: transparent;
+  background: #000;
   color: var(--acid);
   border-color: var(--acid);
+  box-shadow: 7px 7px 0 var(--hot);
 }
 
 .acid-marquee {
   margin: 1.5rem 0 2rem;
   overflow: hidden;
-  border-block: 2px solid var(--mag);
-  background: color-mix(in oklab, var(--purp) 35%, black);
+  border-block: 3px solid var(--acid);
+  background: #000;
+  box-shadow: inset 0 0 40px color-mix(in oklab, var(--hot) 35%, transparent);
 }
 
 .acid-marquee-track {
   display: flex;
   width: max-content;
   gap: 2rem;
-  padding: 0.65rem 0;
+  padding: 0.7rem 0;
   font-family: var(--font-display), sans-serif;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--acid);
-  animation: marquee 18s linear infinite;
+  text-shadow: 0 0 10px var(--acid);
+  animation: marquee 14s linear infinite;
 }
 
 @keyframes marquee {
@@ -279,8 +282,10 @@ a {
   margin: 0;
   font-family: var(--font-display), sans-serif;
   font-size: clamp(1.8rem, 5vw, 3rem);
-  color: var(--cyan);
-  text-shadow: 0 0 18px color-mix(in oklab, var(--cyan) 55%, transparent);
+  color: var(--volt);
+  text-shadow:
+    3px 0 0 var(--hot),
+    -3px 0 0 var(--acid);
 }
 
 .acid-chips {
@@ -291,20 +296,20 @@ a {
 
 .acid-chip {
   padding: 0.45rem 0.8rem;
-  border: 2px solid var(--mag);
+  border: 3px solid var(--hot);
   font-family: var(--font-display), sans-serif;
   font-size: 0.85rem;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--mag);
-  background: color-mix(in oklab, var(--ink) 40%, transparent);
+  color: var(--hot);
+  background: #000;
 }
 
 .acid-chip[aria-current="true"],
 .acid-chip:hover {
-  background: var(--cyan);
-  color: var(--ink);
-  border-color: var(--cyan);
+  background: var(--acid);
+  color: #000;
+  border-color: var(--volt);
 }
 
 .acid-grid {
@@ -316,17 +321,17 @@ a {
 .acid-card {
   display: grid;
   gap: 0.65rem;
-  padding: 0.7rem;
-  border: 2px solid color-mix(in oklab, var(--acid) 70%, white);
-  background: color-mix(in oklab, var(--ink) 55%, transparent);
-  box-shadow: 0 0 0 0 var(--mag);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  padding: 0.65rem;
+  border: 3px solid var(--acid);
+  background: rgba(0, 0, 0, 0.72);
+  box-shadow: 6px 6px 0 var(--hot);
+  transition: transform 0.12s steps(2), box-shadow 0.12s steps(2);
 }
 
 .acid-card:hover {
-  transform: translateY(-6px) rotate(-1deg) scale(1.02);
-  border-color: var(--mag);
-  box-shadow: 8px 8px 0 var(--cyan), 0 0 30px color-mix(in oklab, var(--mag) 40%, transparent);
+  transform: translate(-4px, -4px) rotate(-2deg) scale(1.02);
+  box-shadow: 12px 12px 0 var(--volt), 0 0 28px color-mix(in oklab, var(--acid) 45%, transparent);
+  border-color: var(--volt);
 }
 
 .acid-card img {
@@ -334,21 +339,22 @@ a {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   display: block;
-  filter: contrast(1.15) saturate(1.35);
+  filter: contrast(1.35) saturate(1.7) hue-rotate(-12deg);
 }
 
 .acid-card h3 {
   margin: 0;
-  font-size: 0.98rem;
-  line-height: 1.3;
-  font-family: var(--font-body), sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  font-family: var(--font-body), monospace;
+  font-weight: 700;
 }
 
 .acid-card .meta {
-  font-size: 0.78rem;
-  color: var(--cyan);
+  font-size: 0.75rem;
+  color: var(--acid);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
 }
 
 .acid-list {
@@ -361,14 +367,16 @@ a {
   gap: 0.85rem;
   align-items: center;
   padding: 0.7rem 0.85rem;
-  border: 2px solid color-mix(in oklab, var(--cyan) 50%, white);
-  background: color-mix(in oklab, var(--purp) 18%, transparent);
-  transition: transform 0.12s ease, background 0.12s ease;
+  border: 3px solid var(--acid);
+  background: rgba(0, 0, 0, 0.75);
+  box-shadow: 4px 4px 0 var(--hot);
+  transition: transform 0.1s steps(2), background 0.1s steps(2);
 }
 
 .acid-list a:hover {
-  transform: translateX(6px);
-  background: color-mix(in oklab, var(--mag) 28%, transparent);
+  transform: translateX(8px) skewX(-2deg);
+  background: color-mix(in oklab, var(--hot) 22%, black);
+  border-color: var(--volt);
 }
 
 .acid-list img {
@@ -376,6 +384,7 @@ a {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   flex: 0 0 auto;
+  filter: contrast(1.25) saturate(1.5);
 }
 
 .acid-lang {
@@ -385,14 +394,16 @@ a {
 
 .acid-lang a {
   padding: 0.35rem 0.55rem;
-  border: 1px solid var(--foam);
+  border: 2px solid var(--acid);
   font-size: 0.75rem;
   letter-spacing: 0.08em;
+  color: var(--acid);
+  background: #000;
 }
 
 .acid-lang a[aria-current="true"] {
-  background: var(--foam);
-  color: var(--ink);
+  background: var(--acid);
+  color: #000;
 }
 
 .acid-intro {
@@ -403,12 +414,12 @@ a {
   place-items: center;
   overflow: hidden;
   cursor: pointer;
-  background: var(--ink);
-  animation: intro-in 0.35s ease-out both;
+  background: #000;
+  animation: intro-in 0.25s steps(3) both;
 }
 
 .acid-intro.is-out {
-  animation: intro-out 0.75s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+  animation: intro-out 0.65s cubic-bezier(0.7, 0, 0.3, 1) forwards;
   pointer-events: none;
 }
 
@@ -421,17 +432,17 @@ a {
 
 .acid-intro-flash-a {
   background:
-    radial-gradient(circle at 30% 40%, var(--mag), transparent 45%),
-    radial-gradient(circle at 70% 60%, var(--cyan), transparent 40%);
-  animation: intro-flash-a 0.9s steps(3) infinite;
+    radial-gradient(circle at 30% 40%, var(--hot), transparent 45%),
+    radial-gradient(circle at 70% 60%, var(--volt), transparent 40%);
+  animation: intro-flash-a 0.7s steps(3) infinite;
 }
 
 .acid-intro-flash-b {
   background:
     radial-gradient(circle at 60% 25%, var(--acid), transparent 35%),
-    radial-gradient(circle at 20% 80%, var(--purp), transparent 45%);
-  animation: intro-flash-b 0.7s steps(2) infinite;
-  opacity: 0.85;
+    radial-gradient(circle at 20% 80%, var(--toxic), transparent 45%);
+  animation: intro-flash-b 0.55s steps(2) infinite;
+  opacity: 0.9;
 }
 
 .acid-intro-bars {
@@ -443,17 +454,17 @@ a {
 }
 
 .acid-intro-bars span {
-  background: color-mix(in oklab, var(--acid) 55%, transparent);
+  background: color-mix(in oklab, var(--acid) 70%, transparent);
   transform: scaleY(0);
   transform-origin: bottom;
-  animation: intro-bar 1.1s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+  animation: intro-bar 1s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
 }
 
-.acid-intro-bars span:nth-child(1) { animation-delay: 0.05s; background: color-mix(in oklab, var(--mag) 70%, transparent); }
-.acid-intro-bars span:nth-child(2) { animation-delay: 0.12s; background: color-mix(in oklab, var(--cyan) 65%, transparent); }
+.acid-intro-bars span:nth-child(1) { animation-delay: 0.05s; background: color-mix(in oklab, var(--hot) 80%, transparent); }
+.acid-intro-bars span:nth-child(2) { animation-delay: 0.12s; background: color-mix(in oklab, var(--volt) 75%, transparent); }
 .acid-intro-bars span:nth-child(3) { animation-delay: 0.18s; }
-.acid-intro-bars span:nth-child(4) { animation-delay: 0.24s; background: color-mix(in oklab, var(--purp) 70%, transparent); }
-.acid-intro-bars span:nth-child(5) { animation-delay: 0.3s; background: color-mix(in oklab, var(--mag) 55%, transparent); }
+.acid-intro-bars span:nth-child(4) { animation-delay: 0.24s; background: color-mix(in oklab, var(--toxic) 75%, transparent); }
+.acid-intro-bars span:nth-child(5) { animation-delay: 0.3s; background: color-mix(in oklab, var(--hot) 60%, transparent); }
 
 .acid-intro-brand {
   position: relative;
@@ -461,10 +472,10 @@ a {
   margin: 0;
   font-family: var(--font-display), Impact, sans-serif;
   font-size: clamp(3rem, 16vw, 9rem);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   line-height: 0.9;
-  animation: intro-brand 1.4s cubic-bezier(0.15, 1.2, 0.3, 1) both;
+  animation: intro-brand 1.2s cubic-bezier(0.15, 1.2, 0.3, 1) both;
 }
 
 .acid-intro-brand span {
@@ -476,21 +487,21 @@ a {
 }
 
 .acid-intro-brand span:nth-child(1) {
-  color: var(--cyan);
-  transform: translate(-4px, 2px);
-  animation: intro-rgb 0.18s steps(2) infinite;
+  color: var(--volt);
+  transform: translate(-5px, 2px);
+  animation: intro-rgb 0.16s steps(2) infinite;
 }
 
 .acid-intro-brand span:nth-child(2) {
-  color: var(--mag);
-  transform: translate(4px, -2px);
-  animation: intro-rgb 0.18s steps(2) infinite reverse;
+  color: var(--hot);
+  transform: translate(5px, -2px);
+  animation: intro-rgb 0.16s steps(2) infinite reverse;
 }
 
 .acid-intro-brand span:nth-child(3) {
   position: relative;
   color: var(--acid);
-  text-shadow: 0 0 28px color-mix(in oklab, var(--acid) 80%, transparent);
+  text-shadow: 0 0 30px color-mix(in oklab, var(--acid) 85%, transparent);
 }
 
 .acid-intro-scan {
@@ -500,11 +511,11 @@ a {
   background: repeating-linear-gradient(
     0deg,
     transparent 0 2px,
-    color-mix(in oklab, var(--ink) 35%, transparent) 2px 3px
+    rgba(0, 0, 0, 0.4) 2px 3px
   );
   mix-blend-mode: multiply;
-  opacity: 0.45;
-  animation: intro-scan 0.5s linear infinite;
+  opacity: 0.55;
+  animation: intro-scan 0.35s linear infinite;
 }
 
 @keyframes intro-in {
@@ -513,49 +524,56 @@ a {
 }
 
 @keyframes intro-out {
-  0% { clip-path: inset(0 0 0 0); filter: hue-rotate(0deg); }
-  40% { filter: hue-rotate(90deg) saturate(2); }
+  0% { clip-path: inset(0 0 0 0); filter: hue-rotate(0deg) saturate(2); }
+  40% { filter: hue-rotate(80deg) saturate(3); }
   100% {
     clip-path: inset(0 0 100% 0);
-    filter: hue-rotate(180deg);
+    filter: hue-rotate(160deg);
     opacity: 0;
   }
 }
 
 @keyframes intro-flash-a {
-  0%, 100% { opacity: 0.35; transform: scale(1) rotate(0deg); }
-  50% { opacity: 0.9; transform: scale(1.15) rotate(3deg); }
+  0%, 100% { opacity: 0.4; transform: scale(1) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.2) rotate(4deg); }
 }
 
 @keyframes intro-flash-b {
-  0%, 100% { opacity: 0.25; transform: translate(0, 0); }
-  50% { opacity: 0.8; transform: translate(-2%, 3%); }
+  0%, 100% { opacity: 0.3; transform: translate(0, 0); }
+  50% { opacity: 0.95; transform: translate(-3%, 4%); }
 }
 
 @keyframes intro-bar {
   0% { transform: scaleY(0); }
   45% { transform: scaleY(1); }
-  100% { transform: scaleY(0.08); opacity: 0.35; }
+  100% { transform: scaleY(0.08); opacity: 0.4; }
 }
 
 @keyframes intro-brand {
-  0% { transform: scale(3.2) rotate(-8deg); opacity: 0; filter: blur(12px); }
-  45% { transform: scale(0.92) rotate(2deg); opacity: 1; filter: blur(0); }
-  70% { transform: scale(1.08) rotate(-1deg); }
+  0% { transform: scale(3.4) rotate(-10deg); opacity: 0; filter: blur(14px); }
+  45% { transform: scale(0.9) rotate(3deg); opacity: 1; filter: blur(0); }
+  70% { transform: scale(1.1) rotate(-2deg); }
   100% { transform: scale(1) rotate(0deg); }
 }
 
 @keyframes intro-rgb {
-  0% { clip-path: inset(0 0 60% 0); }
-  50% { clip-path: inset(40% 0 10% 0); }
-  100% { clip-path: inset(10% 0 40% 0); }
+  0% { clip-path: inset(0 0 55% 0); }
+  50% { clip-path: inset(35% 0 8% 0); }
+  100% { clip-path: inset(8% 0 35% 0); }
 }
 
 @keyframes intro-scan {
   from { transform: translateY(0); }
-  to { transform: translateY(3px); }
+  to { transform: translateY(4px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .acid-intro { display: none; }
+  .acid-brand,
+  .acid-hero h1,
+  .acid-veil,
+  .acid-noise,
+  .acid-marquee-track {
+    animation: none !important;
+  }
 }
