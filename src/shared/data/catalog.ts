@@ -1880,24 +1880,9 @@ export const music: Record<MusicCategory, Track[]> = {
   ],
   weird: [
     {
-      id: "P8U22dvli4w",
-      title: "PLAYGROUND- trailer",
-      duration: 73,
-    },
-    {
       id: "Jg5wkZ-dJXA",
       title: "Kanye West - Runaway (Full-length Film)",
       duration: 2072,
-    },
-    {
-      id: "t-PH-koDJLA",
-      title: "Basically, a Freelancer Is Not a Person No. 2 [Anthem of Proctology]",
-      duration: 961,
-    },
-    {
-      id: "_LLCz1FCWrY",
-      title: "Two time - meme",
-      duration: 143,
     },
     {
       id: "tjc4tDZ22HE",
@@ -1906,6 +1891,25 @@ export const music: Record<MusicCategory, Track[]> = {
     },
   ],
 };
+
+/** Funny / meme videos, not music clips. */
+export const vids: Track[] = [
+  {
+    id: "t-PH-koDJLA",
+    title: "Basically, a Freelancer Is Not a Person No. 2 [Anthem of Proctology]",
+    duration: 961,
+  },
+  {
+    id: "P8U22dvli4w",
+    title: "PLAYGROUND- trailer",
+    duration: 73,
+  },
+  {
+    id: "_LLCz1FCWrY",
+    title: "Two time - meme",
+    duration: 143,
+  },
+];
 
 export function allMusic(): Track[] {
   return MUSIC_ORDER.flatMap((key) => music[key]);

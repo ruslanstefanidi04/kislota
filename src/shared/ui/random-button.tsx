@@ -4,6 +4,7 @@ import {
   CLIP_ORDER,
   allMusic,
   clips,
+  vids,
   watchUrl,
 } from "@/shared/data/catalog";
 import { weirdSites } from "@/shared/data/sites";
@@ -16,13 +17,17 @@ export function RandomButton({ label }: { label: string }) {
   function go() {
     const allClips = CLIP_ORDER.flatMap((key) => clips[key]);
     const tracks = allMusic();
-    const bucket = Math.floor(Math.random() * 3);
+    const bucket = Math.floor(Math.random() * 4);
     if (bucket === 0 && allClips.length) {
       window.location.assign(watchUrl(pick(allClips).id));
       return;
     }
     if (bucket === 1 && tracks.length) {
       window.location.assign(watchUrl(pick(tracks).id));
+      return;
+    }
+    if (bucket === 2 && vids.length) {
+      window.location.assign(watchUrl(pick(vids).id));
       return;
     }
     if (weirdSites.length) {

@@ -6,6 +6,7 @@ export const ru = {
     home: "Портал",
     clips: "Клипы",
     music: "Музыка",
+    vids: "Видосы",
     sites: "Сайты",
     hacks: "Хаки",
     about: "Что это",
@@ -14,6 +15,7 @@ export const ru = {
     h1: "СВИСТОК",
     ctaClips: "Клипы",
     ctaMusic: "Музыка",
+    ctaVids: "Видосы",
     ctaSites: "Сайты",
     ctaHacks: "Хаки",
     ctaRandom: "Рандом",
@@ -26,6 +28,10 @@ export const ru = {
   music: {
     h1: "Музыка",
     all: "Все",
+    empty: "Пусто",
+  },
+  vids: {
+    h1: "Видосы",
     empty: "Пусто",
   },
   cats: {
