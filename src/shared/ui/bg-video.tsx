@@ -19,12 +19,14 @@ export function BgVideo() {
       `&cc_load_policy=0&enablejsapi=1&origin=${origin}`;
 
     function poke() {
+      const el = ref.current;
+      if (!el) return;
       try {
-        frame.contentWindow?.postMessage(
+        el.contentWindow?.postMessage(
           JSON.stringify({ event: "command", func: "playVideo", args: [] }),
           "*",
         );
-        frame.contentWindow?.postMessage(
+        el.contentWindow?.postMessage(
           JSON.stringify({ event: "command", func: "mute", args: [] }),
           "*",
         );
