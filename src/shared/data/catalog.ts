@@ -132,6 +132,26 @@ export const clips: Record<ClipCategory, Track[]> = {
   ],
   "vibe": [
     {
+      "id": "TgqiSBxvdws",
+      "title": "Moonmen Music Video (Complete) feat. Fart and Morty | Rick and Morty | Adult Swim",
+      "duration": 139
+    },
+    {
+      "id": "OkscEokV238",
+      "title": "Arcane | Ekko vs. Jinx",
+      "duration": 143
+    },
+    {
+      "id": "RB4cjrDKGxs",
+      "title": "redecorate | animatic",
+      "duration": 270
+    },
+    {
+      "id": "_LLCz1FCWrY",
+      "title": "Two time - meme",
+      "duration": 143
+    },
+    {
       "id": "B9qbw7gRmPs",
       "title": "Fog",
       "duration": 122
@@ -1862,8 +1882,18 @@ export const music: Record<MusicCategory, Track[]> = {
   ],
 };
 
-/** Funny / meme videos, not music clips. */
+/** Funny / sketch videos, not music clips. */
 export const vids: Track[] = [
+  {
+    id: "t-PH-koDJLA",
+    title: "Basically, a Freelancer Is Not a Person No. 2 [Anthem of Proctology]",
+    duration: 961,
+  },
+  {
+    id: "P8U22dvli4w",
+    title: "PLAYGROUND- trailer",
+    duration: 73,
+  },
   {
     id: "JmQGy0TFvew",
     title: "EVERYONE LOVES CRABS",
@@ -1878,36 +1908,6 @@ export const vids: Track[] = [
     id: "TE4EEwQAfxo",
     title: "iPod shuffle",
     duration: 31,
-  },
-  {
-    id: "RB4cjrDKGxs",
-    title: "redecorate | animatic",
-    duration: 270,
-  },
-  {
-    id: "OkscEokV238",
-    title: "Arcane | Ekko vs. Jinx",
-    duration: 143,
-  },
-  {
-    id: "TgqiSBxvdws",
-    title: "Moonmen Music Video (Complete) feat. Fart and Morty | Rick and Morty | Adult Swim",
-    duration: 139,
-  },
-  {
-    id: "t-PH-koDJLA",
-    title: "Basically, a Freelancer Is Not a Person No. 2 [Anthem of Proctology]",
-    duration: 961,
-  },
-  {
-    id: "P8U22dvli4w",
-    title: "PLAYGROUND- trailer",
-    duration: 73,
-  },
-  {
-    id: "_LLCz1FCWrY",
-    title: "Two time - meme",
-    duration: 143,
   },
 ];
 
