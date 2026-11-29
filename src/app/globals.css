@@ -1,11 +1,11 @@
 :root {
-  --acid: #d4ff00;
-  --volt: #ffff33;
-  --hot: #ff0055;
-  --toxic: #39ff14;
-  --ink: #000000;
-  --foam: #f3ffc2;
-  --glow: 0 0 28px color-mix(in oklab, var(--acid) 80%, transparent);
+  --acid: #ff5a00;
+  --volt: #ffd400;
+  --hot: #00f0a8;
+  --toxic: #ff2d6a;
+  --ink: #05080a;
+  --foam: #fff4e8;
+  --glow: 0 0 22px color-mix(in oklab, var(--acid) 55%, transparent);
 }
 
 * {
@@ -64,7 +64,7 @@ a {
   height: 140vmax;
   transform: translate(-50%, -54%) scale(1.28);
   border: 0;
-  filter: saturate(2.6) contrast(1.45) hue-rotate(-35deg) brightness(0.85);
+  filter: saturate(2.1) contrast(1.3) hue-rotate(18deg) brightness(0.8);
   opacity: 0.5;
   pointer-events: none;
 }
@@ -123,30 +123,23 @@ a {
   gap: 0.75rem 1rem;
   align-items: center;
   justify-content: space-between;
-  padding: 0.85rem 1.1rem;
-  background: rgba(0, 0, 0, 0.82);
+  padding: 1rem 1.25rem;
+  overflow: visible;
+  background: rgba(5, 8, 10, 0.9);
   border-bottom: 3px solid var(--acid);
-  box-shadow: var(--glow), 0 8px 0 var(--hot);
+  box-shadow: var(--glow), 0 6px 0 var(--hot);
 }
 
 .acid-brand {
   font-family: var(--font-display), Impact, sans-serif;
-  font-size: clamp(1.6rem, 4.5vw, 2.5rem);
-  letter-spacing: 0.04em;
+  font-size: clamp(1.45rem, 3.8vw, 2.15rem);
+  line-height: 1.25;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--acid);
-  text-shadow:
-    3px 0 0 var(--hot),
-    -3px 0 0 var(--volt),
-    0 0 18px color-mix(in oklab, var(--acid) 70%, transparent);
-  animation: glitch 1.8s steps(2) infinite;
-}
-
-@keyframes glitch {
-  0%, 88%, 100% { transform: none; filter: none; }
-  90% { transform: translate(3px, -2px) skewX(-4deg); filter: hue-rotate(40deg); }
-  93% { transform: translate(-4px, 2px) skewX(3deg); }
-  96% { transform: translate(2px, 1px); }
+  color: var(--volt);
+  padding: 0.15rem 0.2rem;
+  overflow: visible;
+  text-shadow: 0 0 14px color-mix(in oklab, var(--acid) 45%, transparent);
 }
 
 .acid-links {
@@ -263,27 +256,23 @@ a {
 .acid-hero {
   display: grid;
   gap: 1.25rem;
-  padding: 2.5rem 0 2rem;
+  padding: 2.75rem 0.35rem 2rem;
+  overflow: visible;
 }
 
 .acid-hero h1 {
   margin: 0;
   font-family: var(--font-display), Impact, sans-serif;
-  font-size: clamp(3.2rem, 15vw, 8.5rem);
-  line-height: 0.82;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.8rem, 12vw, 7rem);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: var(--acid);
+  color: var(--volt);
+  overflow: visible;
+  padding-block: 0.12em;
   text-shadow:
-    0 0 24px color-mix(in oklab, var(--acid) 80%, transparent),
-    8px 0 0 var(--hot),
-    -8px 0 0 var(--volt);
-  animation: pulse-title 1.6s steps(3) infinite;
-}
-
-@keyframes pulse-title {
-  0%, 100% { transform: scale(1) rotate(-2deg) skewX(-1deg); }
-  50% { transform: scale(1.04) rotate(2deg) skewX(1deg); }
+    0 0 18px color-mix(in oklab, var(--acid) 50%, transparent),
+    2px 2px 0 var(--acid);
 }
 
 .acid-hero p,
@@ -633,11 +622,13 @@ a {
   position: relative;
   z-index: 2;
   margin: 0;
+  padding: 0.2em 0.35em;
   font-family: var(--font-display), Impact, sans-serif;
-  font-size: clamp(3rem, 16vw, 9rem);
-  letter-spacing: 0.04em;
+  font-size: clamp(2.6rem, 14vw, 7.5rem);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  line-height: 0.9;
+  line-height: 1.1;
+  overflow: visible;
   animation: intro-brand 1.2s cubic-bezier(0.15, 1.2, 0.3, 1) both;
 }
 
@@ -650,21 +641,21 @@ a {
 }
 
 .acid-intro-brand span:nth-child(1) {
-  color: var(--volt);
-  transform: translate(-5px, 2px);
-  animation: intro-rgb 0.16s steps(2) infinite;
+  color: var(--hot);
+  transform: translate(-2px, 1px);
+  opacity: 0.55;
 }
 
 .acid-intro-brand span:nth-child(2) {
-  color: var(--hot);
-  transform: translate(5px, -2px);
-  animation: intro-rgb 0.16s steps(2) infinite reverse;
+  color: var(--volt);
+  transform: translate(2px, -1px);
+  opacity: 0.55;
 }
 
 .acid-intro-brand span:nth-child(3) {
   position: relative;
-  color: var(--acid);
-  text-shadow: 0 0 30px color-mix(in oklab, var(--acid) 85%, transparent);
+  color: var(--foam);
+  text-shadow: 0 0 24px color-mix(in oklab, var(--acid) 60%, transparent);
 }
 
 .acid-intro-scan {

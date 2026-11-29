@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Rubik_Glitch } from "next/font/google";
+import { IBM_Plex_Mono, Russo_One } from "next/font/google";
 import { getSiteUrl, shouldIndexSite } from "@/shared/lib/site";
 import { BgVideo } from "@/shared/ui/bg-video";
 import "./globals.css";
 
-const display = Rubik_Glitch({
+const display = Russo_One({
   weight: "400",
   subsets: ["latin", "cyrillic"],
   variable: "--font-display",
