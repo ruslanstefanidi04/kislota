@@ -27,8 +27,7 @@ export const en: Copy = {
     psych: "Psych",
     chill: "Chill",
     vibe: "Vibe",
-    bass: "Bass",
-    electro: "Electro",
+    techno: "Techno",
     rock: "Rock",
     rap: "Rap",
     pop: "Pop",
@@ -42,7 +41,7 @@ export const en: Copy = {
       },
       {
         q: "Categories?",
-        a: "Psych, chill, vibe, bass, electro, rock, rap, pop.",
+        a: "Psych, chill, vibe, techno, rock, rap, pop.",
       },
       {
         q: "Why?",

@@ -4,8 +4,7 @@ export type ClipCategory =
   | "psych"
   | "chill"
   | "vibe"
-  | "bass"
-  | "electro"
+  | "techno"
   | "rock"
   | "rap"
   | "pop";
@@ -14,8 +13,7 @@ export const CLIP_ORDER: ClipCategory[] = [
   "psych",
   "chill",
   "vibe",
-  "bass",
-  "electro",
+  "techno",
   "rock",
   "rap",
   "pop",
@@ -23,11 +21,6 @@ export const CLIP_ORDER: ClipCategory[] = [
 
 export const clips: Record<ClipCategory, Track[]> = {
   "psych": [
-    {
-      "id": "D8K90hX4PrE",
-      "title": "Daft Punk - Technologic (Official Music Video Remastered)",
-      "duration": 176
-    },
     {
       "id": "K0HSD_i2DvA",
       "title": "Daft Punk - Around The World (Official Music Video Remastered)",
@@ -77,16 +70,6 @@ export const clips: Record<ClipCategory, Track[]> = {
       "id": "3V6rjyL_63U",
       "title": "Justice - One Night/All Night (Starring Tame Impala) (Official Video)",
       "duration": 194
-    },
-    {
-      "id": "ApeeVFWNNTw",
-      "title": "Daniel Avery - Knowing We'll Be Here (Official Video)",
-      "duration": 343
-    },
-    {
-      "id": "eS0CO-yPmO4",
-      "title": "Daniel Avery - Drone Logic (Official Video)",
-      "duration": 316
     },
     {
       "id": "zlCjrSy0-08",
@@ -823,11 +806,6 @@ export const clips: Record<ClipCategory, Track[]> = {
       "duration": 330
     },
     {
-      "id": "IU_B1M6Ug7A",
-      "title": "Sustance & Flowdan - Ten Ton (Official Music Video)",
-      "duration": 163
-    },
-    {
       "id": "mrZC1Jcv0dw",
       "title": "Grimes – 4ÆM",
       "duration": 192
@@ -1248,7 +1226,7 @@ export const clips: Record<ClipCategory, Track[]> = {
       "duration": 218
     }
   ],
-  "bass": [
+  "techno": [
     {
       "id": "SzVpfkTReT0",
       "title": "MEMBA - Stand Off (feat. Ehiorobo) [Monstercat Release]",
@@ -1308,9 +1286,7 @@ export const clips: Record<ClipCategory, Track[]> = {
       "id": "D1gl46hh3sQ",
       "title": "Dizzee Rascal - Bassline Junkie (Explicit)",
       "duration": 201
-    }
-  ],
-  "electro": [
+    },
     {
       "id": "PcR8I-7oCnU",
       "title": "Salvatore Ganacci - Take Me To America (Official Music Video)",
@@ -1360,6 +1336,31 @@ export const clips: Record<ClipCategory, Track[]> = {
       "id": "LTdL1JIXUFU",
       "title": "Salvatore Ganacci & Tommy Cash - Ass & Titties (Official Music Video)",
       "duration": 202
+    },
+    {
+      "id": "D8K90hX4PrE",
+      "title": "Daft Punk - Technologic (Official Music Video Remastered)",
+      "duration": 176
+    },
+    {
+      "id": "ApeeVFWNNTw",
+      "title": "Daniel Avery - Knowing We'll Be Here (Official Video)",
+      "duration": 343
+    },
+    {
+      "id": "eS0CO-yPmO4",
+      "title": "Daniel Avery - Drone Logic (Official Video)",
+      "duration": 316
+    },
+    {
+      "id": "IU_B1M6Ug7A",
+      "title": "Sustance & Flowdan - Ten Ton (Official Music Video)",
+      "duration": 163
+    },
+    {
+      "id": "ICBkHaMOPXs",
+      "title": "slowthai, Mura Masa - Doorman",
+      "duration": 187
     }
   ],
   "rock": [
@@ -1459,11 +1460,6 @@ export const clips: Record<ClipCategory, Track[]> = {
       "id": "QAwkGI-_adI",
       "title": "Jacob Collier – All I Need (with Mahalia & Ty Dolla $ign) – Jimmy Kimmel Live 2020",
       "duration": 228
-    },
-    {
-      "id": "ICBkHaMOPXs",
-      "title": "slowthai, Mura Masa - Doorman",
-      "duration": 187
     },
     {
       "id": "RM7lw0Ovzq0",
