@@ -1880,11 +1880,6 @@ export const music: Record<MusicCategory, Track[]> = {
   ],
   weird: [
     {
-      id: "Jg5wkZ-dJXA",
-      title: "Kanye West - Runaway (Full-length Film)",
-      duration: 2072,
-    },
-    {
       id: "tjc4tDZ22HE",
       title: "What happened to the other countries in Fallout?",
       duration: 1006,
@@ -1908,6 +1903,15 @@ export const vids: Track[] = [
     id: "_LLCz1FCWrY",
     title: "Two time - meme",
     duration: 143,
+  },
+];
+
+/** Full films / longform cinema. */
+export const movies: Track[] = [
+  {
+    id: "Jg5wkZ-dJXA",
+    title: "Kanye West - Runaway (Full-length Film)",
+    duration: 2072,
   },
 ];
 

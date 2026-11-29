@@ -24,6 +24,7 @@ export function Shell({
     { href: "/clips", label: copy.nav.clips },
     { href: "/music", label: copy.nav.music },
     { href: "/vids", label: copy.nav.vids },
+    { href: "/movies", label: copy.nav.movies },
     { href: "/sites", label: copy.nav.sites },
     { href: "/hacks", label: copy.nav.hacks },
     { href: "/about", label: copy.nav.about },

@@ -9,6 +9,7 @@ export const en: Copy = {
     clips: "Clips",
     music: "Music",
     vids: "Vids",
+    movies: "Movies",
     sites: "Sites",
     hacks: "Hacks",
     about: "About",
@@ -18,6 +19,7 @@ export const en: Copy = {
     ctaClips: "Clips",
     ctaMusic: "Music",
     ctaVids: "Vids",
+    ctaMovies: "Movies",
     ctaSites: "Sites",
     ctaHacks: "Hacks",
     ctaRandom: "Random",
@@ -34,6 +36,10 @@ export const en: Copy = {
   },
   vids: {
     h1: "Vids",
+    empty: "Empty",
+  },
+  movies: {
+    h1: "Movies",
     empty: "Empty",
   },
   cats: {

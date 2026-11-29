@@ -4,6 +4,7 @@ import {
   allMusic,
   clips,
   music,
+  movies,
   vids,
 } from "@/shared/data/catalog";
 import { getSiteUrl } from "@/shared/lib/site";
@@ -21,6 +22,7 @@ export function GET() {
     `- /clips (${clipCount})`,
     `- /music (${musicCount})`,
     `- /vids (${vids.length})`,
+    `- /movies (${movies.length})`,
     "- /sites",
     "- /hacks",
     "- /about",
