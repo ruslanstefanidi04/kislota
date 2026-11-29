@@ -1911,12 +1911,72 @@ export const vids: Track[] = [
   },
 ];
 
-/** Full films / longform cinema. */
+/** Full films (public-domain / free full features on YouTube). */
 export const movies: Track[] = [
   {
-    id: "Oyl595-LXkg",
-    title: "Visuals - La Haine (4K)",
-    duration: 241,
+    id: "Jn43DdhZuCc",
+    title: "Night of the Living Dead (1968)",
+    duration: 5746,
+  },
+  {
+    id: "uMVN_KykJv8",
+    title: "Nosferatu (1922)",
+    duration: 5659,
+  },
+  {
+    id: "IaieCcIG9KY",
+    title: "Plan 9 from Outer Space (1957)",
+    duration: 4702,
+  },
+  {
+    id: "vNYg4YWkp0k",
+    title: "Carnival of Souls (1962)",
+    duration: 4663,
+  },
+  {
+    id: "zV00ylxcwXw",
+    title: "The Cabinet of Dr. Caligari (1920)",
+    duration: 4517,
+  },
+  {
+    id: "VhGNhwOtbVs",
+    title: "Charade (1963)",
+    duration: 6785,
+  },
+  {
+    id: "aZ2CuqGkHZ8",
+    title: "The Little Shop of Horrors (1960)",
+    duration: 4366,
+  },
+  {
+    id: "ovXE-vdSAL4",
+    title: "The Last Man on Earth (1964)",
+    duration: 5206,
+  },
+  {
+    id: "tap67KjjPu8",
+    title: "Detour (1945)",
+    duration: 4058,
+  },
+  {
+    id: "BBa_OHGmOPs",
+    title: "His Girl Friday (1940)",
+    duration: 5458,
+  },
+  {
+    id: "8kg0sK-dY98",
+    title: "Reefer Madness (1936)",
+    duration: 3940,
+  },
+  {
+    id: "qt5AZEKlgp8",
+    title: "The Man from Planet X (1951)",
+    duration: 4239,
+  },
+  {
+    id: "peANriPUhMs",
+    title: "Dementia 13 (1963)",
+    duration: 4123,
   },
   {
     id: "Jg5wkZ-dJXA",
