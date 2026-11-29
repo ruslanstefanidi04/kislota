@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CLIP_ORDER, clips, music } from "@/shared/data/catalog";
 import { getCopy, getLocale, withLang } from "@/shared/lib/locale";
 import { getSiteUrl, shouldIndexSite } from "@/shared/lib/site";
+import { RandomButton } from "@/shared/ui/random-button";
 import { Shell } from "@/shared/ui/shell";
 import type { Metadata } from "next";
 
@@ -77,6 +78,7 @@ export default async function HomePage({
           <Link className="acid-btn ghost" href={withLang("/music", locale)}>
             {copy.home.ctaMusic}
           </Link>
+          <RandomButton label={copy.home.ctaRandom} />
         </div>
       </section>
 

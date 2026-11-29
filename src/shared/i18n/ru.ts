@@ -14,6 +14,7 @@ export const ru = {
     h1: "КИСЛОТА",
     ctaClips: "Клипы",
     ctaMusic: "Музыка",
+    ctaRandom: "Рандом",
   },
   clips: {
     h1: "Клипы",

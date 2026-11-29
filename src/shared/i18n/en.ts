@@ -14,6 +14,7 @@ export const en: Copy = {
     h1: "KISLOTA",
     ctaClips: "Clips",
     ctaMusic: "Music",
+    ctaRandom: "Random",
   },
   clips: {
     h1: "Clips",
