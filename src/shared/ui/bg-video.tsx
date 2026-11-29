@@ -8,16 +8,6 @@ export function BgVideo() {
   const ref = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
-    const frame = ref.current;
-    if (!frame) return;
-
-    const origin = encodeURIComponent(window.location.origin);
-    frame.src =
-      `https://www.youtube.com/embed/${BG_VIDEO}` +
-      `?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3` +
-      `&loop=1&playlist=${BG_VIDEO}&modestbranding=1&playsinline=1&rel=0` +
-      `&cc_load_policy=0&enablejsapi=1&origin=${origin}`;
-
     function poke() {
       const el = ref.current;
       if (!el) return;
@@ -35,9 +25,13 @@ export function BgVideo() {
       }
     }
 
+    const frame = ref.current;
+    if (!frame) return;
+
     const onLoad = () => poke();
     frame.addEventListener("load", onLoad);
-    const id = window.setInterval(poke, 4000);
+    poke();
+    const id = window.setInterval(poke, 3000);
     const onVis = () => {
       if (document.visibilityState === "visible") poke();
     };
@@ -50,12 +44,20 @@ export function BgVideo() {
     };
   }, []);
 
+  const src =
+    `https://www.youtube.com/embed/${BG_VIDEO}` +
+    `?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3` +
+    `&loop=1&playlist=${BG_VIDEO}&modestbranding=1&playsinline=1&rel=0` +
+    `&cc_load_policy=0&enablejsapi=1`;
+
   return (
     <div className="acid-bg" aria-hidden>
       <iframe
         ref={ref}
+        src={src}
         title=""
         allow="autoplay; encrypted-media; picture-in-picture"
+        referrerPolicy="strict-origin-when-cross-origin"
         tabIndex={-1}
       />
       <div className="acid-bg-chrome" />
