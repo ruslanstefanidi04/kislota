@@ -4,6 +4,7 @@ import {
   CLIP_ORDER,
   allMusic,
   clips,
+  imdbUrl,
   movies,
   vids,
   watchUrl,
@@ -32,7 +33,7 @@ export function RandomButton({ label }: { label: string }) {
       return;
     }
     if (bucket === 3 && movies.length) {
-      window.location.assign(watchUrl(pick(movies).id));
+      window.location.assign(imdbUrl(pick(movies).imdbId));
       return;
     }
     if (weirdSites.length) {

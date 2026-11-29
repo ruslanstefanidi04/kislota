@@ -3,7 +3,7 @@ import { movies } from "@/shared/data/catalog";
 import { getCopy, getLocale } from "@/shared/lib/locale";
 import { getSiteUrl, shouldIndexSite } from "@/shared/lib/site";
 import { Shell } from "@/shared/ui/shell";
-import { TrackGrid } from "@/shared/ui/track-grid";
+import { MovieGrid } from "@/shared/ui/movie-grid";
 
 export async function generateMetadata({
   searchParams,
@@ -64,7 +64,7 @@ export default async function MoviesPage({
       <h1 className="sr-only">{copy.movies.h1}</h1>
       <section className="acid-section">
         {movies.length ? (
-          <TrackGrid tracks={movies} />
+          <MovieGrid movies={movies} />
         ) : (
           <p>{copy.movies.empty}</p>
         )}

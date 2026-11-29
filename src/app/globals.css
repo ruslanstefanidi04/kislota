@@ -560,6 +560,15 @@ body:has(.acid-shell.is-video-only) .acid-bg-chrome {
   gap: 1rem;
 }
 
+.acid-grid-movies {
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+}
+
+.acid-card-movie img {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
 .acid-card {
   display: grid;
   gap: 0.65rem;

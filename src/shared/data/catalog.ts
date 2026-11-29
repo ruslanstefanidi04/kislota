@@ -1909,79 +1909,181 @@ export const vids: Track[] = [
   },
 ];
 
-/** Full films (public-domain / free full features on YouTube). */
-export const movies: Track[] = [
+/** Cinema cards: IMDb metadata only (poster / rating / title). No hosted film files. */
+export type Movie = {
+  imdbId: string;
+  title: string;
+  year: number;
+  rating: number;
+  poster: string;
+};
+
+export const movies: Movie[] = [
   {
-    id: "Jn43DdhZuCc",
-    title: "Night of the Living Dead (1968)",
-    duration: 5746,
+    imdbId: "tt1191111",
+    title: "Enter the Void",
+    year: 2009,
+    rating: 7.2,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BZmUyYjM1YjUtYTVhZC00YzYwLThiYTMtZjE3ZmZmNzA2NDA4XkEyXkFqcGc@._V1_SX300.jpg",
   },
   {
-    id: "uMVN_KykJv8",
-    title: "Nosferatu (1922)",
-    duration: 5659,
+    imdbId: "tt0120669",
+    title: "Fear and Loathing in Las Vegas",
+    year: 1998,
+    rating: 7.5,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BNjFkNjdiZjUtNzUzNy00NWM5LWFlNDUtNTRiYmJiZWNiYjkwXkEyXkFqcGc@._V1_SX300.jpg",
   },
   {
-    id: "IaieCcIG9KY",
-    title: "Plan 9 from Outer Space (1957)",
-    duration: 4702,
+    imdbId: "tt0117951",
+    title: "Trainspotting",
+    year: 1996,
+    rating: 8.1,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BYmVkNGJkMzQtYWQwOS00OTZmLThjODQtZjNjNzllYzRiNTE0XkEyXkFqcGc@._V1_SX300.jpg",
   },
   {
-    id: "vNYg4YWkp0k",
-    title: "Carnival of Souls (1962)",
-    duration: 4663,
+    imdbId: "tt0180093",
+    title: "Requiem for a Dream",
+    year: 2000,
+    rating: 8.3,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BN2ZlMjIzZjctYzA2My00ZWYyLWI4ZjctMGI2NWYyNzFiZjAwXkEyXkFqcGc@._V1_SX300.jpg",
   },
   {
-    id: "zV00ylxcwXw",
-    title: "The Cabinet of Dr. Caligari (1920)",
-    duration: 4517,
+    imdbId: "tt0405296",
+    title: "A Scanner Darkly",
+    year: 2006,
+    rating: 7.0,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BMDliMjJiYTYtYWU0YS00OTUzLWI4MjMtYmM1YzgxNDcwOTZjXkEyXkFqcGc@._V1_SX300.jpg",
   },
   {
-    id: "VhGNhwOtbVs",
-    title: "Charade (1963)",
-    duration: 6785,
+    imdbId: "tt0283003",
+    title: "Spun",
+    year: 2002,
+    rating: 6.7,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BMTg0Mzg2NTM5OF5BMl5BanBnXkFtZTYwNjI2MjE3._V1_SX300.jpg",
   },
   {
-    id: "aZ2CuqGkHZ8",
-    title: "The Little Shop of Horrors (1960)",
-    duration: 4366,
+    imdbId: "tt0110632",
+    title: "Natural Born Killers",
+    year: 1994,
+    rating: 7.2,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BYjFhNDg0MzctYzQwZC00MzRmLTg1ODQtOTc1NjFlY2QzZmU5XkEyXkFqcGc@._V1_SX300.jpg",
   },
   {
-    id: "ovXE-vdSAL4",
-    title: "The Last Man on Earth (1964)",
-    duration: 5206,
+    imdbId: "tt0133093",
+    title: "The Matrix",
+    year: 1999,
+    rating: 8.7,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BN2NmN2VhMTQtMDNiOS00NDlhLTliMjgtODE2ZTY0ODQyNDRhXkEyXkFqcGc@._V1_SX300.jpg",
   },
   {
-    id: "tap67KjjPu8",
-    title: "Detour (1945)",
-    duration: 4058,
+    imdbId: "tt0113568",
+    title: "Ghost in the Shell",
+    year: 1995,
+    rating: 7.9,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BNzljMjA3MTQtMjM1OS00OGJjLWJiYzctZDRiMTk1NWI5YzQ5XkEyXkFqcGc@._V1_SX300.jpg",
   },
   {
-    id: "BBa_OHGmOPs",
-    title: "His Girl Friday (1940)",
-    duration: 5458,
+    imdbId: "tt0094625",
+    title: "Akira",
+    year: 1988,
+    rating: 8.0,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BNzlhZGRmZGEtM2ZjNC00MWRmLTk0MDctYzU1NzAzODIxYzEyXkEyXkFqcGc@._V1_SX300.jpg",
   },
   {
-    id: "8kg0sK-dY98",
-    title: "Reefer Madness (1936)",
-    duration: 3940,
+    imdbId: "tt0156887",
+    title: "Perfect Blue",
+    year: 1997,
+    rating: 8.0,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BYjkyZjY1OWItNjYyNC00ZjlhLTgwOTAtMGNiYTFmYTNmZDI3XkEyXkFqcGc@._V1_SX300.jpg",
   },
   {
-    id: "qt5AZEKlgp8",
-    title: "The Man from Planet X (1951)",
-    duration: 4239,
+    imdbId: "tt0166924",
+    title: "Mulholland Drive",
+    year: 2001,
+    rating: 7.9,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BNjliY2UwMjQtYjVlNi00NzExLTg1MDMtMjE2OTYwYjI0NTcxXkEyXkFqcGc@._V1_SX300.jpg",
   },
   {
-    id: "peANriPUhMs",
-    title: "Dementia 13 (1963)",
-    duration: 4123,
+    imdbId: "tt1441395",
+    title: "Under the Skin",
+    year: 2013,
+    rating: 6.3,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BMTU1MDEwMDg4Nl5BMl5BanBnXkFtZTgwOTk3NTcxMTE@._V1_SX300.jpg",
   },
   {
-    id: "Jg5wkZ-dJXA",
-    title: "Kanye West - Runaway (Full-length Film)",
-    duration: 2072,
+    imdbId: "tt6998518",
+    title: "Mandy",
+    year: 2018,
+    rating: 6.5,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BZGI1NTNhNzctOTk4OC00N2RjLTkwYTgtOGMwMWFjMzM5ZjNiXkEyXkFqcGc@._V1_SX300.jpg",
+  },
+  {
+    imdbId: "tt8359848",
+    title: "Climax",
+    year: 2018,
+    rating: 6.9,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BYWQwOTVmNGQtNGU1Ny00ODNkLTkzMmMtYzY1ZWQyMzk0Y2ZiXkEyXkFqcGc@._V1_SX300.jpg",
+  },
+  {
+    imdbId: "tt0780504",
+    title: "Drive",
+    year: 2011,
+    rating: 7.8,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BYTFmNTFlOTAtNzEyNi00MWU2LTg3MGEtYjA2NWY3MDliNjlkXkEyXkFqcGc@._V1_SX300.jpg",
+  },
+  {
+    imdbId: "tt1856101",
+    title: "Blade Runner 2049",
+    year: 2017,
+    rating: 8.0,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BNzA1Njg4NzYxOV5BMl5BanBnXkFtZTgwODk5NjU3MzI@._V1_SX300.jpg",
+  },
+  {
+    imdbId: "tt2798920",
+    title: "Annihilation",
+    year: 2018,
+    rating: 6.8,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BMTk2Mjc2NzYxNl5BMl5BanBnXkFtZTgwMTA2OTA1NDM@._V1_SX300.jpg",
+  },
+  {
+    imdbId: "tt2101441",
+    title: "Spring Breakers",
+    year: 2012,
+    rating: 5.3,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BNTk3NjMwMjYtODg3Ny00ZDU2LTgzZDAtNDJjYjlmYjJjNGQ3XkEyXkFqcGc@._V1_SX300.jpg",
+  },
+  {
+    imdbId: "tt1602613",
+    title: "Only God Forgives",
+    year: 2013,
+    rating: 5.7,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BMzE5NzcxMTk5NF5BMl5BanBnXkFtZTcwNjE2MDg2OQ@@._V1_SX300.jpg",
   },
 ];
+
+export function imdbUrl(imdbId: string) {
+  return `https://www.imdb.com/title/${imdbId}/`;
+}
 
 export function allMusic(): Track[] {
   return MUSIC_ORDER.flatMap((key) => music[key]);
