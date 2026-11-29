@@ -1,7 +1,7 @@
 :root {
   --acid: #ff5a00;
   --volt: #ffd400;
-  --hot: #00f0a8;
+  --hot: #3db8ff;
   --toxic: #ff2d6a;
   --ink: #05080a;
   --foam: #fff4e8;
@@ -136,10 +136,28 @@ a {
   line-height: 1.25;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--volt);
   padding: 0.15rem 0.2rem;
   overflow: visible;
-  text-shadow: 0 0 14px color-mix(in oklab, var(--acid) 45%, transparent);
+  background: linear-gradient(
+    110deg,
+    var(--acid) 0%,
+    var(--volt) 22%,
+    var(--hot) 48%,
+    var(--volt) 72%,
+    var(--acid) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 10px color-mix(in oklab, var(--hot) 40%, transparent));
+  animation: brand-flow 3.2s linear infinite;
+}
+
+@keyframes brand-flow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 220% 50%; }
 }
 
 .acid-links {
