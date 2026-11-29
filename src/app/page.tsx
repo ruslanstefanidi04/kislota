@@ -59,14 +59,6 @@ export default async function HomePage({
           cssSelector: [".acid-hero h1"],
         },
       },
-      {
-        "@type": "FAQPage",
-        mainEntity: copy.faq.items.map((item) => ({
-          "@type": "Question",
-          name: item.q,
-          acceptedAnswer: { "@type": "Answer", text: item.a },
-        })),
-      },
     ],
   };
 

@@ -31,21 +31,4 @@ export const en: Copy = {
     rap: "Rap",
     pop: "Pop",
   },
-  faq: {
-    title: "FAQ",
-    items: [
-      {
-        q: "Where do clips come from?",
-        a: "YouTube playlist. Clips separate, no video row goes to Music.",
-      },
-      {
-        q: "Categories?",
-        a: "Psych, vibe, techno, rock, rap, pop.",
-      },
-      {
-        q: "Why?",
-        a: "Because.",
-      },
-    ],
-  },
 };

@@ -16,9 +16,6 @@ export function GET() {
     "## Категории",
     ...CLIP_ORDER.map((key) => `- ${key}: ${clips[key].length}`),
     "",
-    "## FAQ",
-    "См. /faq.txt",
-    "",
   ].join("\n");
 
   return new Response(body, {

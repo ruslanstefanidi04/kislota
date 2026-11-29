@@ -31,23 +31,6 @@ export const ru = {
     rap: "Рэп",
     pop: "Поп",
   } satisfies Record<ClipCategory, string>,
-  faq: {
-    title: "FAQ",
-    items: [
-      {
-        q: "Откуда клипы?",
-        a: "YouTube-плейлист. Клипы отдельно, без видеоряда в Музыке.",
-      },
-      {
-        q: "Категории?",
-        a: "Психодел, вайб, техно, рок, рэп, поп.",
-      },
-      {
-        q: "Почему так?",
-        a: "Так надо.",
-      },
-    ],
-  },
 };
 
 export type Copy = typeof ru;
