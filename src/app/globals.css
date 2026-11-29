@@ -50,12 +50,23 @@ a {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 120vmax;
-  height: 120vmax;
-  transform: translate(-50%, -50%);
+  width: 140vmax;
+  height: 140vmax;
+  transform: translate(-50%, -54%) scale(1.28);
   border: 0;
   filter: saturate(1.8) contrast(1.2) hue-rotate(20deg);
-  opacity: 0.45;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+/* kill yt chrome / big pause that still flashes */
+.acid-bg-chrome {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(5, 1, 10, 0.28), transparent 42%),
+    linear-gradient(180deg, rgba(5, 1, 10, 0.2), transparent 28%, transparent 72%, rgba(5, 1, 10, 0.55));
 }
 
 .acid-veil {
@@ -67,8 +78,7 @@ a {
     radial-gradient(circle at 20% 20%, color-mix(in oklab, var(--mag) 35%, transparent), transparent 40%),
     radial-gradient(circle at 80% 10%, color-mix(in oklab, var(--cyan) 30%, transparent), transparent 35%),
     radial-gradient(circle at 50% 90%, color-mix(in oklab, var(--purp) 40%, transparent), transparent 45%),
-    linear-gradient(180deg, rgba(5, 1, 10, 0.35), rgba(5, 1, 10, 0.82));
-  mix-blend-mode: hard-light;
+    linear-gradient(180deg, rgba(5, 1, 10, 0.45), rgba(5, 1, 10, 0.88));
   animation: veil-shift 12s ease-in-out infinite alternate;
 }
 

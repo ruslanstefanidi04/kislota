@@ -4,8 +4,7 @@ import type { Copy } from "@/shared/i18n/ru";
 import type { Locale } from "@/shared/lib/locale";
 import { withLang } from "@/shared/lib/locale";
 import { AcidIntro } from "@/shared/ui/acid-intro";
-
-const BG_VIDEO = "UBS4Gi1y_nc";
+import { BgVideo } from "@/shared/ui/bg-video";
 
 export function Shell({
   locale,
@@ -27,13 +26,7 @@ export function Shell({
   return (
     <div className="acid-shell">
       <AcidIntro brand={copy.brand} />
-      <div className="acid-bg" aria-hidden>
-        <iframe
-          src={`https://www.youtube.com/embed/${BG_VIDEO}?autoplay=1&mute=1&controls=0&loop=1&playlist=${BG_VIDEO}&modestbranding=1&playsinline=1&rel=0`}
-          title=""
-          allow="autoplay; encrypted-media"
-        />
-      </div>
+      <BgVideo />
       <div className="acid-veil" aria-hidden />
       <div className="acid-noise" aria-hidden />
 
