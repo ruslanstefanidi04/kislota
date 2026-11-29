@@ -377,6 +377,65 @@ a {
   margin-top: 0.75rem;
 }
 
+.acid-hacks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.acid-hack {
+  display: grid;
+  gap: 0.55rem;
+  padding: 1rem 1.05rem;
+  border: 3px solid var(--hot);
+  background: rgba(0, 0, 0, 0.78);
+  box-shadow: 6px 6px 0 var(--acid);
+  animation: card-pop 0.42s steps(4) both;
+  animation-delay: calc(0.08s + var(--card-i, 0) * 0.04s);
+}
+
+.acid-hack:nth-child(3n) {
+  border-color: var(--volt);
+  box-shadow: 6px 6px 0 var(--hot);
+}
+
+.acid-hack:nth-child(3n + 1) {
+  border-color: var(--acid);
+  box-shadow: 6px 6px 0 var(--hot);
+}
+
+.acid-hack-tag {
+  width: fit-content;
+  padding: 0.2rem 0.55rem;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--acid);
+  color: #000;
+}
+
+.acid-hack h2 {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--volt);
+  text-shadow:
+    2px 0 0 var(--hot),
+    -2px 0 0 var(--acid);
+}
+
+.acid-hack p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--foam);
+}
+
 .acid-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
