@@ -53,7 +53,6 @@ export const ru = {
       mix: "Миксы",
       electro: "Электро",
       score: "Саундтрек",
-      weird: "Странное",
     },
   },
   sites: {

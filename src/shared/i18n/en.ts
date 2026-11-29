@@ -55,7 +55,6 @@ export const en: Copy = {
       mix: "Mixes",
       electro: "Electro",
       score: "Score",
-      weird: "Weird",
     },
   },
   sites: {

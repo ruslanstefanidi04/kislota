@@ -152,6 +152,11 @@ export const clips: Record<ClipCategory, Track[]> = {
       "duration": 143
     },
     {
+      "id": "8SWhBsbxmpk",
+      "title": "The Last of Us | Opening Credits | Max",
+      "duration": 80
+    },
+    {
       "id": "B9qbw7gRmPs",
       "title": "Fog",
       "duration": 122
@@ -1737,9 +1742,9 @@ export const clips: Record<ClipCategory, Track[]> = {
   ]
 } as Record<ClipCategory, Track[]>;
 
-export type MusicCategory = "mix" | "electro" | "score" | "weird";
+export type MusicCategory = "mix" | "electro" | "score";
 
-export const MUSIC_ORDER: MusicCategory[] = ["mix", "electro", "score", "weird"];
+export const MUSIC_ORDER: MusicCategory[] = ["mix", "electro", "score"];
 
 export const music: Record<MusicCategory, Track[]> = {
   mix: [
@@ -1772,11 +1777,6 @@ export const music: Record<MusicCategory, Track[]> = {
       id: "HbFeBziUHN8",
       title: "Anticon Presents Hip-Hop Music For The Advanced Listener (Promo Tape) rip",
       duration: 2186,
-    },
-    {
-      id: "A-lRdPKYeSU",
-      title: "RADIOHEAD – the most complex pop music",
-      duration: 2531,
     },
   ],
   electro: [
@@ -1820,6 +1820,11 @@ export const music: Record<MusicCategory, Track[]> = {
       title: "Backbiter (Original Mix)",
       duration: 312,
     },
+    {
+      id: "BSHDWBvurCI",
+      title: "Ambivalent - Last Track",
+      duration: 377,
+    },
   ],
   score: [
     {
@@ -1831,11 +1836,6 @@ export const music: Record<MusicCategory, Track[]> = {
       id: "i06vEDnLlQE",
       title: "REQUIEM FOR ATTACK ON TITAN // Grissini Project Orchestra",
       duration: 1150,
-    },
-    {
-      id: "8SWhBsbxmpk",
-      title: "The Last of Us | Opening Credits | Max",
-      duration: 80,
     },
     {
       id: "HpMFhjtlKMQ",
@@ -1863,31 +1863,29 @@ export const music: Record<MusicCategory, Track[]> = {
       duration: 178,
     },
   ],
-  weird: [
-    {
-      id: "F5WWyyYG018",
-      title: "Frank Ocean - Blonde Tribute",
-      duration: 561,
-    },
-    {
-      id: "BSHDWBvurCI",
-      title: "Last Track",
-      duration: 377,
-    },
-    {
-      id: "tjc4tDZ22HE",
-      title: "What happened to the other countries in Fallout?",
-      duration: 1006,
-    },
-  ],
 };
 
-/** Funny / sketch videos, not music clips. */
+/** Funny / sketch / essay videos, not music clips. */
 export const vids: Track[] = [
   {
     id: "t-PH-koDJLA",
     title: "Basically, a Freelancer Is Not a Person No. 2 [Anthem of Proctology]",
     duration: 961,
+  },
+  {
+    id: "tjc4tDZ22HE",
+    title: "What happened to the other countries in Fallout?",
+    duration: 1006,
+  },
+  {
+    id: "A-lRdPKYeSU",
+    title: "RADIOHEAD – the most complex pop music",
+    duration: 2531,
+  },
+  {
+    id: "F5WWyyYG018",
+    title: "Frank Ocean - Blonde Tribute",
+    duration: 561,
   },
   {
     id: "P8U22dvli4w",
