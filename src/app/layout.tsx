@@ -19,23 +19,23 @@ const body = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "СВИСТОК",
-    template: "%s · СВИСТОК",
+    default: "SVISTOK",
+    template: "%s · SVISTOK",
   },
-  description: "СВИСТОК - клипы и музыка.",
+  description: "SVISTOK - clips and music.",
   robots: shouldIndexSite()
     ? { index: true, follow: true }
     : { index: false, follow: false },
   openGraph: {
     type: "website",
-    siteName: "СВИСТОК",
-    title: "СВИСТОК",
-    description: "СВИСТОК - клипы и музыка.",
+    siteName: "SVISTOK",
+    title: "SVISTOK",
+    description: "SVISTOK - clips and music.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "СВИСТОК",
-    description: "СВИСТОК - клипы и музыка.",
+    title: "SVISTOK",
+    description: "SVISTOK - clips and music.",
   },
 };
 
@@ -43,7 +43,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ru" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
         <BgVideo />
         <div className="acid-veil" aria-hidden />

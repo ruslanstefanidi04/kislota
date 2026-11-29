@@ -11,11 +11,13 @@ export function Shell({
   copy,
   path,
   children,
+  videoOnly = false,
 }: {
   locale: Locale;
   copy: Copy;
   path: string;
   children: ReactNode;
+  videoOnly?: boolean;
 }) {
   const links = [
     { href: "/", label: copy.nav.home },
@@ -27,8 +29,8 @@ export function Shell({
   ];
 
   return (
-    <div className="acid-shell">
-      <AcidIntro brand={copy.brand} />
+    <div className={`acid-shell${videoOnly ? " is-video-only" : ""}`}>
+      {!videoOnly ? <AcidIntro brand={copy.brand} /> : null}
 
       <header className="acid-nav">
         <Link href={withLang("/", locale)} className="acid-brand">
@@ -48,21 +50,28 @@ export function Shell({
           ))}
         </nav>
         <div className="acid-lang">
-          <Link href={path} aria-current={locale === "ru" ? "true" : undefined}>
-            RU
-          </Link>
           <Link
-            href={withLang(path, "en")}
+            href={path}
             aria-current={locale === "en" ? "true" : undefined}
           >
             EN
           </Link>
+          <Link
+            href={withLang(path, "ru")}
+            aria-current={locale === "ru" ? "true" : undefined}
+          >
+            RU
+          </Link>
         </div>
       </header>
 
-      <main className="acid-main">
-        <AcidStage>{children}</AcidStage>
-      </main>
+      {videoOnly ? (
+        <main className="acid-main acid-main-video">{children}</main>
+      ) : (
+        <main className="acid-main">
+          <AcidStage>{children}</AcidStage>
+        </main>
+      )}
     </div>
   );
 }

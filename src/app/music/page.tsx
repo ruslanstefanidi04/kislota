@@ -19,10 +19,10 @@ export async function generateMetadata({
     description: copy.lead,
     alternates: {
       canonical:
-        locale === "en" ? `${getSiteUrl()}/music?lang=en` : `${getSiteUrl()}/music`,
+        locale === "ru" ? `${getSiteUrl()}/music?lang=ru` : `${getSiteUrl()}/music`,
       languages: {
-        ru: `${getSiteUrl()}/music`,
-        en: `${getSiteUrl()}/music?lang=en`,
+        en: `${getSiteUrl()}/music`,
+        ru: `${getSiteUrl()}/music?lang=ru`,
         "x-default": `${getSiteUrl()}/music`,
       },
     },

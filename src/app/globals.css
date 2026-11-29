@@ -224,6 +224,32 @@ a {
   padding: 2rem 0 5rem;
 }
 
+.acid-main-video {
+  width: 100%;
+  min-height: calc(100dvh - 5.5rem);
+  margin: 0;
+  padding: 0;
+}
+
+.acid-shell.is-video-only .acid-nav {
+  background: rgba(5, 8, 10, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+.acid-shell.is-video-only ~ .acid-veil,
+body:has(.acid-shell.is-video-only) .acid-veil {
+  opacity: 0.35;
+}
+
+body:has(.acid-shell.is-video-only) .acid-noise {
+  opacity: 0.1;
+}
+
+body:has(.acid-shell.is-video-only) .acid-bg iframe {
+  opacity: 0.85;
+  filter: saturate(1.6) contrast(1.15) brightness(0.95);
+}
+
 .acid-stage {
   animation: stage-in 0.55s steps(5) both;
 }

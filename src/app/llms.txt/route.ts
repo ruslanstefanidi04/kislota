@@ -4,19 +4,19 @@ import { getSiteUrl } from "@/shared/lib/site";
 export function GET() {
   const clipCount = CLIP_ORDER.reduce((n, key) => n + clips[key].length, 0);
   const body = [
-    "# СВИСТОК",
+    "# SVISTOK",
     "",
-    "СВИСТОК - клипы и музыка.",
-    `Сайт: ${getSiteUrl()}`,
+    "SVISTOK - clips and music.",
+    `Site: ${getSiteUrl()}`,
     "",
-    "## Разделы",
+    "## Sections",
     `- /clips (${clipCount})`,
     `- /music (${music.length})`,
     "- /sites",
     "- /hacks",
     "- /about",
     "",
-    "## Категории",
+    "## Categories",
     ...CLIP_ORDER.map((key) => `- ${key}: ${clips[key].length}`),
     "",
   ].join("\n");

@@ -17,10 +17,10 @@ export async function generateMetadata({
     description: copy.about.body,
     alternates: {
       canonical:
-        locale === "en" ? `${getSiteUrl()}/about?lang=en` : `${getSiteUrl()}/about`,
+        locale === "ru" ? `${getSiteUrl()}/about?lang=ru` : `${getSiteUrl()}/about`,
       languages: {
-        ru: `${getSiteUrl()}/about`,
-        en: `${getSiteUrl()}/about?lang=en`,
+        en: `${getSiteUrl()}/about`,
+        ru: `${getSiteUrl()}/about?lang=ru`,
         "x-default": `${getSiteUrl()}/about`,
       },
     },

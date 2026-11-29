@@ -4,7 +4,7 @@ import { ru, type Copy } from "@/shared/i18n/ru";
 export type Locale = "ru" | "en";
 
 export function getLocale(searchParams?: { lang?: string }): Locale {
-  return searchParams?.lang === "en" ? "en" : "ru";
+  return searchParams?.lang === "ru" ? "ru" : "en";
 }
 
 export function getCopy(locale: Locale): Copy {
@@ -12,7 +12,7 @@ export function getCopy(locale: Locale): Copy {
 }
 
 export function withLang(path: string, locale: Locale) {
-  if (locale === "ru") return path;
+  if (locale === "en") return path;
   const join = path.includes("?") ? "&" : "?";
-  return `${path}${join}lang=en`;
+  return `${path}${join}lang=ru`;
 }

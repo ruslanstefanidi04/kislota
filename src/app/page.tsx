@@ -1,8 +1,5 @@
-import Link from "next/link";
-import { CLIP_ORDER, clips, music } from "@/shared/data/catalog";
-import { getCopy, getLocale, withLang } from "@/shared/lib/locale";
+import { getCopy, getLocale } from "@/shared/lib/locale";
 import { getSiteUrl, shouldIndexSite } from "@/shared/lib/site";
-import { RandomButton } from "@/shared/ui/random-button";
 import { Shell } from "@/shared/ui/shell";
 import type { Metadata } from "next";
 
@@ -16,13 +13,13 @@ export async function generateMetadata({
   const copy = getCopy(locale);
   const index = shouldIndexSite();
   return {
-    title: { absolute: `${copy.brand} · ${copy.tagline}` },
+    title: { absolute: copy.brand },
     description: copy.lead,
     alternates: {
-      canonical: locale === "en" ? `${getSiteUrl()}/?lang=en` : getSiteUrl(),
+      canonical: locale === "ru" ? `${getSiteUrl()}/?lang=ru` : getSiteUrl(),
       languages: {
-        ru: getSiteUrl(),
-        en: `${getSiteUrl()}/?lang=en`,
+        en: getSiteUrl(),
+        ru: `${getSiteUrl()}/?lang=ru`,
         "x-default": getSiteUrl(),
       },
     },
@@ -38,7 +35,6 @@ export default async function HomePage({
   const sp = await searchParams;
   const locale = getLocale(sp);
   const copy = getCopy(locale);
-  const clipCount = CLIP_ORDER.reduce((n, key) => n + clips[key].length, 0);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -52,51 +48,20 @@ export default async function HomePage({
       },
       {
         "@type": "WebPage",
-        name: copy.home.h1,
+        name: copy.brand,
         url: getSiteUrl(),
         description: copy.lead,
-        speakable: {
-          "@type": "SpeakableSpecification",
-          cssSelector: [".acid-hero h1"],
-        },
       },
     ],
   };
 
   return (
-    <Shell locale={locale} copy={copy} path="/">
+    <Shell locale={locale} copy={copy} path="/" videoOnly>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="acid-hero">
-        <h1>{copy.home.h1}</h1>
-        <div className="acid-cta-row">
-          <Link className="acid-btn" href={withLang("/clips", locale)}>
-            {copy.home.ctaClips}
-          </Link>
-          <Link className="acid-btn ghost" href={withLang("/music", locale)}>
-            {copy.home.ctaMusic}
-          </Link>
-          <Link className="acid-btn ghost" href={withLang("/sites", locale)}>
-            {copy.home.ctaSites}
-          </Link>
-          <Link className="acid-btn ghost" href={withLang("/hacks", locale)}>
-            {copy.home.ctaHacks}
-          </Link>
-          <RandomButton label={copy.home.ctaRandom} />
-        </div>
-      </section>
-
-      <div className="acid-marquee" aria-hidden>
-        <div className="acid-marquee-track">
-          {Array.from({ length: 2 }).map((_, i) => (
-            <span key={i}>
-              {copy.brand} · {clipCount} · {music.length} · PSYCH · VIBE · TECHNO ·{" "}
-            </span>
-          ))}
-        </div>
-      </div>
+      <h1 className="sr-only">{copy.brand}</h1>
     </Shell>
   );
 }
