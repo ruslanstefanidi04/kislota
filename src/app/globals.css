@@ -359,10 +359,22 @@ a {
   to { transform: translateX(-50%); }
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .acid-section {
   display: grid;
   gap: 1.25rem;
-  margin-top: 2rem;
+  margin-top: 0.75rem;
 }
 
 .acid-grid {

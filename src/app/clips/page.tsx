@@ -60,10 +60,7 @@ export default async function ClipsPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }}
       />
-      <section className="acid-hero">
-        <h1>{copy.clips.h1}</h1>
-      </section>
-
+      <h1 className="sr-only">{copy.clips.h1}</h1>
       <section className="acid-section">
         {list.length ? (
           <TrackGrid tracks={list} />

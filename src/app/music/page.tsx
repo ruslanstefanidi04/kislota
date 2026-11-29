@@ -59,9 +59,7 @@ export default async function MusicPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }}
       />
-      <section className="acid-hero">
-        <h1>{copy.music.h1}</h1>
-      </section>
+      <h1 className="sr-only">{copy.music.h1}</h1>
       <section className="acid-section">
         {music.length ? (
           <TrackList tracks={music} />

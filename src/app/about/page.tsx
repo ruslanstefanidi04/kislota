@@ -40,7 +40,7 @@ export default async function AboutPage({
   return (
     <Shell locale={locale} copy={copy} path="/about">
       <section className="acid-hero">
-        <h1>{copy.about.h1}</h1>
+        <h1 className="sr-only">{copy.about.h1}</h1>
         <p className="acid-lead">{copy.about.body}</p>
       </section>
     </Shell>
