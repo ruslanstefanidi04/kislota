@@ -2,7 +2,6 @@ export type Track = { id: string; title: string; duration: number | null };
 
 export type ClipCategory =
   | "psych"
-  | "chill"
   | "vibe"
   | "techno"
   | "rock"
@@ -11,7 +10,6 @@ export type ClipCategory =
 
 export const CLIP_ORDER: ClipCategory[] = [
   "psych",
-  "chill",
   "vibe",
   "techno",
   "rock",
@@ -130,68 +128,6 @@ export const clips: Record<ClipCategory, Track[]> = {
       "id": "MZTg2WMb8Ps",
       "title": "Justice - Generator (Official Video)",
       "duration": 211
-    }
-  ],
-  "chill": [
-    {
-      "id": "K19dwLfheLk",
-      "title": "Pola & Bryson & Emily Makis - Phoneline (Official Music Video)",
-      "duration": 225
-    },
-    {
-      "id": "6bMmhKz6KXg",
-      "title": "Mac Miller - Knock Knock",
-      "duration": 232
-    },
-    {
-      "id": "JuklRMZj7CA",
-      "title": "Alice Phoebe Lou - Witches (official video)",
-      "duration": 194
-    },
-    {
-      "id": "b1_B-IKEufg",
-      "title": "Imany - Don't Be So Shy (Filatov & Karas Remix) / Official Music Video",
-      "duration": 198
-    },
-    {
-      "id": "TJAfLE39ZZ8",
-      "title": "Amy Winehouse - Back To Black",
-      "duration": 241
-    },
-    {
-      "id": "ryA6eHZNnXY",
-      "title": "Take Five",
-      "duration": 325
-    },
-    {
-      "id": "SFc3UK-sX9k",
-      "title": "BANE'S WORLD // DROWSY",
-      "duration": 153
-    },
-    {
-      "id": "8UVNT4wvIGY",
-      "title": "Gotye - Somebody That I Used To Know (feat. Kimbra) [Official Music Video]",
-      "duration": 244
-    },
-    {
-      "id": "Yj6V_a1-EUA",
-      "title": "Amber Run - I Found",
-      "duration": 276
-    },
-    {
-      "id": "5QYxuGQMCuU",
-      "title": "Michael Bublé - It's A Beautiful Day (Official Music Video) [4k]",
-      "duration": 228
-    },
-    {
-      "id": "6ACl8s_tBzE",
-      "title": "Calvin Harris - Blame ft. John Newman",
-      "duration": 255
-    },
-    {
-      "id": "D39ieBm5RIM",
-      "title": "Tim Mcmorris - It`s a beautiful day",
-      "duration": 132
     }
   ],
   "vibe": [
@@ -926,11 +862,6 @@ export const clips: Record<ClipCategory, Track[]> = {
       "duration": 307
     },
     {
-      "id": "3bNjL0GxAeY",
-      "title": "Smack Yo'",
-      "duration": 307
-    },
-    {
       "id": "f1V0cQFyC7E",
       "title": "Roar - I Can’t Handle Change",
       "duration": 199
@@ -1224,6 +1155,66 @@ export const clips: Record<ClipCategory, Track[]> = {
       "id": "bcCQw4iv7uM",
       "title": "The Knife - Like A Pen",
       "duration": 218
+    },
+    {
+      "id": "K19dwLfheLk",
+      "title": "Pola & Bryson & Emily Makis - Phoneline (Official Music Video)",
+      "duration": 225
+    },
+    {
+      "id": "6bMmhKz6KXg",
+      "title": "Mac Miller - Knock Knock",
+      "duration": 232
+    },
+    {
+      "id": "JuklRMZj7CA",
+      "title": "Alice Phoebe Lou - Witches (official video)",
+      "duration": 194
+    },
+    {
+      "id": "b1_B-IKEufg",
+      "title": "Imany - Don't Be So Shy (Filatov & Karas Remix) / Official Music Video",
+      "duration": 198
+    },
+    {
+      "id": "TJAfLE39ZZ8",
+      "title": "Amy Winehouse - Back To Black",
+      "duration": 241
+    },
+    {
+      "id": "ryA6eHZNnXY",
+      "title": "Take Five",
+      "duration": 325
+    },
+    {
+      "id": "SFc3UK-sX9k",
+      "title": "BANE'S WORLD // DROWSY",
+      "duration": 153
+    },
+    {
+      "id": "8UVNT4wvIGY",
+      "title": "Gotye - Somebody That I Used To Know (feat. Kimbra) [Official Music Video]",
+      "duration": 244
+    },
+    {
+      "id": "Yj6V_a1-EUA",
+      "title": "Amber Run - I Found",
+      "duration": 276
+    },
+    {
+      "id": "5QYxuGQMCuU",
+      "title": "Michael Bublé - It's A Beautiful Day (Official Music Video) [4k]",
+      "duration": 228
+    },
+    {
+      "id": "6ACl8s_tBzE",
+      "title": "Calvin Harris - Blame ft. John Newman",
+      "duration": 255
+    },
+    {
+      "id": "D39ieBm5RIM",
+      "title": "Tim Mcmorris - It`s a beautiful day",
+      "duration": 132
     }
   ],
   "techno": [

@@ -92,7 +92,7 @@ export default async function HomePage({
         <div className="acid-marquee-track">
           {Array.from({ length: 2 }).map((_, i) => (
             <span key={i}>
-              {copy.brand} · {clipCount} · {music.length} · PSYCH · CHILL · VIBE · BASS ·{" "}
+              {copy.brand} · {clipCount} · {music.length} · PSYCH · VIBE · TECHNO ·{" "}
             </span>
           ))}
         </div>
