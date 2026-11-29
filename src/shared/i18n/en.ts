@@ -8,6 +8,7 @@ export const en: Copy = {
     home: "Portal",
     clips: "Clips",
     music: "Music",
+    about: "About",
   },
   home: {
     h1: "KISLOTA",
@@ -22,6 +23,10 @@ export const en: Copy = {
   music: {
     h1: "Music",
     empty: "Empty",
+  },
+  about: {
+    h1: "About",
+    body: "A bunch of junkies collected this for years to share.",
   },
   cats: {
     psych: "Psych",

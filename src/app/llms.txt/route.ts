@@ -12,6 +12,7 @@ export function GET() {
     "## Разделы",
     `- /clips (${clipCount})`,
     `- /music (${music.length})`,
+    "- /about",
     "",
     "## Категории",
     ...CLIP_ORDER.map((key) => `- ${key}: ${clips[key].length}`),
