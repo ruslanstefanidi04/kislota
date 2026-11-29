@@ -14,7 +14,7 @@ export function TrackGrid({ tracks }: { tracks: Track[] }) {
   if (!tracks.length) return null;
   return (
     <div className="acid-grid">
-      {tracks.map((track) => {
+      {tracks.map((track, i) => {
         const time = fmt(track.duration);
         return (
           <a
@@ -23,6 +23,7 @@ export function TrackGrid({ tracks }: { tracks: Track[] }) {
             href={watchUrl(track.id)}
             target="_blank"
             rel="noreferrer"
+            style={{ ["--card-i" as string]: Math.min(i, 28) }}
           >
             <img src={thumb(track.id)} alt={track.title} loading="lazy" />
             {time ? <div className="meta">{time}</div> : null}
@@ -38,7 +39,7 @@ export function TrackList({ tracks }: { tracks: Track[] }) {
   if (!tracks.length) return null;
   return (
     <div className="acid-list">
-      {tracks.map((track) => {
+      {tracks.map((track, i) => {
         const time = fmt(track.duration);
         return (
           <a
@@ -46,6 +47,7 @@ export function TrackList({ tracks }: { tracks: Track[] }) {
             href={watchUrl(track.id)}
             target="_blank"
             rel="noreferrer"
+            style={{ ["--card-i" as string]: Math.min(i, 28) }}
           >
             <img src={thumb(track.id)} alt="" aria-hidden loading="lazy" />
             <div>

@@ -145,7 +145,7 @@ a {
   gap: 0.45rem;
 }
 
-.acid-links a {
+.acid-tab {
   font-family: var(--font-display), sans-serif;
   font-size: 0.95rem;
   letter-spacing: 0.04em;
@@ -155,22 +155,99 @@ a {
   color: var(--acid);
   background: #000;
   box-shadow: 5px 5px 0 var(--hot);
-  transition: transform 0.1s steps(2), background 0.1s steps(2), color 0.1s steps(2);
+  transition: transform 0.1s steps(2), background 0.1s steps(2), color 0.1s steps(2), box-shadow 0.1s steps(2);
+  animation: tab-slam 0.45s steps(4) both;
+  animation-delay: calc(var(--tab-i, 0) * 0.07s);
 }
 
-.acid-links a:hover,
-.acid-links a[aria-current="page"] {
+@keyframes tab-slam {
+  0% {
+    opacity: 0;
+    transform: translateY(-18px) scale(1.35) rotate(-8deg);
+    filter: hue-rotate(120deg) saturate(3);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(4px) scale(0.92) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.acid-tab:hover {
+  background: var(--volt);
+  color: #000;
+  border-color: var(--hot);
+  transform: translate(-3px, -3px) rotate(-3deg) scale(1.06);
+  box-shadow: 8px 8px 0 var(--hot);
+}
+
+.acid-tab[aria-current="page"] {
   background: var(--acid);
   color: #000;
   border-color: var(--volt);
   transform: translate(-3px, -3px) rotate(-2deg);
   box-shadow: 8px 8px 0 var(--hot);
+  animation: tab-active 0.55s steps(3) both, tab-pulse 1.4s steps(2) 0.55s infinite;
+}
+
+@keyframes tab-active {
+  0% {
+    transform: scale(1.5) rotate(8deg) skewX(-10deg);
+    filter: hue-rotate(160deg) contrast(1.6);
+    box-shadow: 0 0 0 var(--hot);
+  }
+  60% {
+    transform: scale(0.88) rotate(-4deg);
+  }
+  100% {
+    transform: translate(-3px, -3px) rotate(-2deg);
+    filter: none;
+    box-shadow: 8px 8px 0 var(--hot);
+  }
+}
+
+@keyframes tab-pulse {
+  0%, 100% { box-shadow: 8px 8px 0 var(--hot); }
+  50% { box-shadow: 10px 10px 0 var(--volt), 0 0 22px color-mix(in oklab, var(--acid) 70%, transparent); }
 }
 
 .acid-main {
   width: min(1200px, calc(100% - 2rem));
   margin: 0 auto;
   padding: 2rem 0 5rem;
+}
+
+.acid-stage {
+  animation: stage-in 0.55s steps(5) both;
+}
+
+@keyframes stage-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.12) skewX(-9deg) translateY(28px);
+    filter: hue-rotate(100deg) saturate(3.2) contrast(1.5);
+    clip-path: inset(0 0 100% 0);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(0.97) skewX(4deg) translateY(-6px);
+    filter: hue-rotate(-40deg) saturate(2.2);
+    clip-path: inset(0 0 0 0);
+  }
+  70% {
+    transform: scale(1.03) skewX(-2deg);
+    filter: hue-rotate(25deg) saturate(1.6);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 .acid-hero {
@@ -292,6 +369,26 @@ a {
   background: rgba(0, 0, 0, 0.72);
   box-shadow: 6px 6px 0 var(--hot);
   transition: transform 0.12s steps(2), box-shadow 0.12s steps(2);
+  animation: card-pop 0.42s steps(4) both;
+  animation-delay: calc(0.12s + var(--card-i, 0) * 0.035s);
+}
+
+@keyframes card-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) rotate(-12deg) translateY(24px);
+    filter: hue-rotate(140deg) saturate(3) blur(4px);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.08) rotate(4deg) translateY(-4px);
+    filter: hue-rotate(-30deg) saturate(2);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
 }
 
 .acid-card:hover {
@@ -337,6 +434,25 @@ a {
   background: rgba(0, 0, 0, 0.75);
   box-shadow: 4px 4px 0 var(--hot);
   transition: transform 0.1s steps(2), background 0.1s steps(2);
+  animation: list-slide 0.4s steps(4) both;
+  animation-delay: calc(0.1s + var(--card-i, 0) * 0.03s);
+}
+
+@keyframes list-slide {
+  0% {
+    opacity: 0;
+    transform: translateX(-40px) skewX(-12deg);
+    filter: hue-rotate(90deg) saturate(2.5);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(8px) skewX(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
 }
 
 .acid-list a:hover {

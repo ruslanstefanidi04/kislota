@@ -4,6 +4,7 @@ import type { Copy } from "@/shared/i18n/ru";
 import type { Locale } from "@/shared/lib/locale";
 import { withLang } from "@/shared/lib/locale";
 import { AcidIntro } from "@/shared/ui/acid-intro";
+import { AcidStage } from "@/shared/ui/acid-stage";
 
 export function Shell({
   locale,
@@ -32,11 +33,13 @@ export function Shell({
           {copy.brand}
         </Link>
         <nav className="acid-links" aria-label="main">
-          {links.map((item) => (
+          {links.map((item, i) => (
             <Link
               key={item.href}
               href={withLang(item.href, locale)}
               aria-current={path === item.href ? "page" : undefined}
+              style={{ ["--tab-i" as string]: i }}
+              className="acid-tab"
             >
               {item.label}
             </Link>
@@ -55,7 +58,9 @@ export function Shell({
         </div>
       </header>
 
-      <main className="acid-main">{children}</main>
+      <main className="acid-main">
+        <AcidStage>{children}</AcidStage>
+      </main>
     </div>
   );
 }
